@@ -1,15 +1,46 @@
 @import "tailwindcss";
 
+@theme {
+  --font-family-secondary: "Inter", sans-serif;
+  --font-family-primary: "IBM Plex Sans", sans-serif;
+  --text-primary: clamp(2.5rem, 6vw, 3.5rem);
+  --leading-primary: 1.1;
+  --text-secondary: clamp(2rem, 4.5vw, 2.75rem);
+  --text-tertiary: clamp(1.5rem, 3.5vw, 1.5em);
+  --text-ingress: clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-body: clamp(1rem, 1.5vw, 1.125rem);
+  --text-detail: clamp(0.75rem, 1vw, 0.875rem);
+  --color-zinc-300: oklch(87.2% 0.01 258.338);
+  --color-stone-200: oklch(0.8471 0.0392 261.48);
+  --color-stone-50-light: oklch(0.9647 0.0137 264.45 / 0.5);
+  --color-dark-blue: oklch(0.3704 0.0951 251.78);
+  --color-dark-green: oklch(0.4537 0.0736 192.34);
+  --color-light-green-hover: oklch(0.8385 0.0356 181.45);
+  --color-button-primary: oklch(0.4908 0.0568 192.25);
+  --color-background: oklch(98.5% 0.001 106.423);
+  --color-dark-green-hover: oklch(0.7298 0.0451 194.38);
+  --color-teal: oklch(0.6 0.2 190);
+  --color-teal-dark: oklch(0.5 0.2 190);
+
+  --padding-section-x: 6rem;
+  --padding-section-y: 6rem;
+  --padding-section-x-mobile: 1rem;
+  --padding-section-y-mobile: 2rem;
+  --margin-section-y: 4rem;
+  --margin-section-y-mobile: 2.5rem;
+  --margin-hero-title: 2rem;
+  --margin-hero-title-mobile: 1rem;
+  --margin-section-title: 6rem;
+  --margin-section-title-mobile: 2rem;
+
+  --aspect-ratio-square: 1 / 1;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --min-width: 300px;
+  --max-width: 1280px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +48,13 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+html,
+body {
+  height: 100%;
+
+  margin: 0 auto;
 }
 
 body {

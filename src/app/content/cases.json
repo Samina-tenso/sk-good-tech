@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "title": "case-1",
+      "description": "Description for case 1"
+    },
+    {
+      "title": "case-2",
+      "description": "Description for case 2"
+    },
+    {
+      "title": "case-3",
+      "description": "Description for case 3"
+    }
+  ]
+}

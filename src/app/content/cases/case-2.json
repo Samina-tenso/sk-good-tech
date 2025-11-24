@@ -1,0 +1,31 @@
+{
+  "slug": "case-2",
+  "title": "Case 2",
+  "abstract": "Abstract for case 2",
+  "client": "Client B",
+  "details": {
+    "industry": "Industry Y",
+    "year": "2024",
+    "services": ["Service 1", "Service 2"]
+  },
+  "url": "/cases/case-2",
+  "description": "Description for case 2",
+  "sections": [
+    {
+      "title": "Problem",
+      "content": "This is the problem statement for Case 2."
+    },
+    {
+      "title": "Solution",
+      "content": "This is the solution for Case 2."
+    },
+    {
+      "title": "Impact",
+      "content": "This is the impact of Case 2."
+    },
+    {
+      "title": "Deliverables",
+      "content": "This is the list of deliverables for Case 2."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "services": [
+    {
+      "key": 1,
+      "title": "Data & Machine Learning",
+      "description": "Description for Service 1 The company has quickly established itself as a financially robust player, combining lean operations with impressive profit margins and a growing demand for its expertise."
+    },
+    {
+      "key": 2,
+      "title": "Data & Machine Learning",
+      "description": "Description for Service 2 The company has quickly established itself as a financially robust player, combining lean operations with impressive profit margins and a growing demand for its expertise."
+    }
+  ]
+}
