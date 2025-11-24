@@ -6,9 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
-    "prettier-format": "prettier --config .prettierrc.yaml 'src/**/*.{ts,tsx,js,jsx}' --write"
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+    "prettier-format": "prettier --config .prettierrc.yaml 'src/**/*.{ts,tsx,js,jsx}' --write",
+    "format": "npm run lint:fix && npm run prettier-format"
   },
   "dependencies": {
     "framer-motion": "^12.23.12",
@@ -18,13 +19,12 @@
     "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript-eslint/parser": "^5.62.0",
-    "eslint": "^8.57.1",
+    "eslint": "^9",
     "eslint-config-next": "15.5.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
