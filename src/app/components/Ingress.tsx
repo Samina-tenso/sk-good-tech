@@ -1,8 +1,10 @@
+"use client";
+
 import React from "react";
 import ingress from "../content/ingress.json";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { sectionVariant } from "@/app/utils/globalAnimations";
+import  {sectionVariant}  from "../utils/index";
 
 const Ingress = () => {
   const paragraphList = ingress.ingress;
@@ -18,13 +20,13 @@ const Ingress = () => {
         initial={"hidden"}
         animate={isInView ? "visible" : "hidden"}
         variants={sectionVariant}
-        className=" z-0 px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y  flex justify-start flex-col space-y-6 text-left relative"
+        className=" font-family-secondary my-section-y-mobile px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y  flex justify-start flex-col space-y-8 text-left "
       >
         <h2 className="text-base ">About</h2>
         {paragraphList.map((p, index) => (
           <motion.p
             key={index}
-            className=" text-ingress font-secondary md:max-w-[60vw]"
+            className=" text-ingress  md:max-w-[60vw]"
           >
             {p.paragraph}
           </motion.p>

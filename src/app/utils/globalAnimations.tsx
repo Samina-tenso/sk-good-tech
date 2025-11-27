@@ -15,4 +15,4 @@ const sectionVariant = {
   },
 };
 
-export { sectionVariant };
+export default sectionVariant;

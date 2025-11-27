@@ -1,31 +1,39 @@
 import { motion } from "framer-motion";
 
 const SecondaryButton = ({
+  id,
   children,
   linkTarget,
   text,
   color,
+  bgColor,
 }: {
-  key: number | string;
+  id?: string;
   children?: React.ReactNode;
   linkTarget: string;
   text: string;
   color: string;
+  bgColor: string;
 }) => {
   return (
     <motion.button
       whileHover={{
-        textUnderlineOffset: "4px",
-        transition: { duration: 0.2 },
-        color: "var(--color-teal)",
+        color: `${color}`,
+        backgroundColor: "var(--color-hover-light)",
+        border: `1px solid ${color}`,
+    
       }}
-      whileTap={{ scale: 0.95 }}
-      id="secondary-button"
+      whileTap={{
+        color: "var(--color-main-light)",
+        backgroundColor: "var(--color-teal-dark)",
+        border: `1px solid var(--color-teal-dark)`,
+      }}
+      id={id}
       key="secondary button"
       onClick={() => (window.location.href = linkTarget)}
-      className={` ${color} rounded-full text-secondary underline underline-offset-[6px] hover:cursor-pointer `}
+      className={` text-${color} w-fit flex-none px-4 py-2 rounded-full text-base border-1 border-${bgColor}/20 hover:cursor-pointer bg-${bgColor}/10 backdrop-blur-[1px]  `}
     >
-      <div className="flex gap-4 h-[24px] ">
+      <div className="flex gap-4 h-[24px]  items-center">
         <p>{text}</p>
         {children}
       </div>

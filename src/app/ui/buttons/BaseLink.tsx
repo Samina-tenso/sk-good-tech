@@ -9,9 +9,11 @@ const BaseLink = ({
   text,
   linkTarget,
   props,
+
 }: {
   children?: React.ReactNode;
   color?: string;
+
   props?: string;
   size?: string;
   onClick?: () => void;
@@ -19,8 +21,7 @@ const BaseLink = ({
   linkTarget: string;
 }) => {
   const isActive = useIsActive(linkTarget);
-
-  const newClassName = `${isActive ? "var(--color-teal)" : "text-[var(--color-stone-50)]"}`;
+console.log("isActive in BaseLink:", isActive);
   return (
     <motion.a
       href={linkTarget}
@@ -28,7 +29,7 @@ const BaseLink = ({
       onClick={onClick}
       style={{
         backgroundColor: "transparent",
-        color: color,
+        color: `${isActive ? "var(--color-indigo-500)" :  color}`,
         fontSize: `var(--text-${size})`,
       }}
       initial="rest"
@@ -42,7 +43,7 @@ const BaseLink = ({
         ease: "easeIn",
         duration: 0.15,
       }}
-      className={`${props} ${newClassName} inline-flex inline-flex-col gap-4 items-end hover:cursor-pointer `}
+      className={`${props}  z-1 inline-flex inline-flex-col gap-4 items-end hover:cursor-pointer `}
     >
       <p> {text}</p>
       {children}

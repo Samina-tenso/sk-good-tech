@@ -15,7 +15,7 @@ export async function fetchAllCases(): Promise<CaseDataProps[]> {
     const cases = filenames.map((filename) => {
       const filePath = path.join(caseDirectory, filename);
       const fileContent = fs.readFileSync(filePath, "utf8");
-      console.log("File Content:", fileContent); // Debug log
+     
       return JSON.parse(fileContent) as CaseDataProps;
     });
     return cases;
@@ -40,10 +40,7 @@ export async function fetchCaseBySlug(
     const fileContent = fs.readFileSync(filePath, "utf8");
     console.log("File Content for slug", slug, ":", fileContent); // Debug log
     const rawData = JSON.parse(fileContent);
-    console.log("Raw Data:", rawData); // Debug log
     const data = rawData;
-    console.log("Case Data:", data); // Debug log
-
     return data as CaseDataProps;
   } catch (error) {
     console.error(`Error fetching case ${slug}:`, error);

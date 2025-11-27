@@ -1,6 +1,7 @@
 {
   "slug": "optimisation-program-box-car",
   "title": "Optimization Program for the Box Car",
+  "image": "/images/optimisation-program-box-car.png",
   "abstract": "Optimizing the use of Volvo's Box Car testing machine through data-driven analysis.",
   "client": {
     "name": "Volvo",

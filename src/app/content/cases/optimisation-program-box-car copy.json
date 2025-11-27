@@ -1,0 +1,36 @@
+{
+  "slug": "optimisation-program-box",
+  "title": "Optimization Program for the Box",
+  "image": "/images/optimisation-program-box.png",
+  "abstract": "Optimizing the use of Volvo's Box Car testing machine through data-driven analysis.",
+  "client": {
+    "name": "Volvo",
+    "description": "Volvo Cars is a Swedish multinational luxury vehicle manufacturer headquartered in Gothenburg, Sweden, that specializes in safety, quality, and sustainable design."
+  },
+  "details": {
+    "industry": "Automotive",
+    "year": "2024",
+    "services": ["Machine Learning", "Data Analysis"]
+  },
+  "url": "/cases/optimisation-program-box",
+  "sections": [
+    {
+      "title": "Problem",
+      "content": "In Volvo’s vehicle development, Box Car is an advanced testing machine used to run full-scale tests on vehicle systems before they are installed in the car.\n\nDespite its importance, the machine was often used inefficiently and at high cost, since it was also run for minor updates where such extensive testing was not always necessary."
+    },
+    {
+      "title": "Solution",
+      "content": "This is the solution for Case 1.\nIt has multiple lines.",
+      "subpoints": [
+        "the system’s importance for vehicle functionality",
+        "history and quality of previous tests",
+        "results from test and build reports",
+        "and the level of integration with other systems."
+      ]
+    },
+    {
+      "title": "Impact",
+      "content": "With this analysis, engineers can make data-driven decisions about when to use Box Car and when simpler tests are sufficient."
+    }
+  ]
+}

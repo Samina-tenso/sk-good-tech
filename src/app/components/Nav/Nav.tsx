@@ -5,18 +5,21 @@ import buttons from "../../content/buttons.json";
 import { motion } from "framer-motion";
 import useNavScroll from "../../Hooks/navScroll";
 import { navBgVariants, navLinkVariants, NavLinks } from "./index";
+import { usePathname } from "next/navigation";
+import { useIsActive } from "../../Hooks/usesIsActive";
+import path from "path";
 
 const Nav = () => {
   const { clear } = useNavScroll();
   const buttonText = buttons.buttons;
-
+  
   return (
     <nav>
       <motion.main
         id="nav-desktop"
         variants={navBgVariants}
         animate={clear ? "clear" : "colored"}
-        className={` hidden md:flex fixed  justify-between p-4 top-0  z-50 h-[4rem] w-full `}
+        className={` hidden md:flex fixed  justify-between p-4 top-0  z-50 h-[4.4rem] w-full `}
       >
         <motion.div
           variants={navLinkVariants}
@@ -40,15 +43,15 @@ const Nav = () => {
         <motion.ul
           variants={navLinkVariants}
           animate={clear ? "clear" : "colored"}
-          className="flex z-0 justify-center items-center space-x-4 "
+          className="flex z-0 justify-center items-center gap-8 font-family-secondary text-base"
         >
           {NavLinks.map((link) => (
             <li key={link.key}>
               <BaseLink
-                color={"#ffffff"}
+                color={"var(--color-main-light)"}
                 text={link.name}
                 linkTarget={link.href}
-                props="px-4 text-base"
+                props="px-4"
               />
             </li>
           ))}
@@ -57,8 +60,9 @@ const Nav = () => {
           id="contact-button-desktop"
           text={buttonText.primary}
           status={clear}
-          bgColor={"var(--color-stone-50)"}
-          color={"#000000"}
+          bgColor={"var(--color-main-light)"}
+          color={"var(--color-main-dark)"}
+          props="top-0 right-0 "
         />
       </motion.main>
     </nav>

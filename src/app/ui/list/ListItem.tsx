@@ -44,12 +44,12 @@ const ListItem = ({
       initial={"hidden"}
       animate={isInView ? "visible" : "hidden"}
       variants={listVariants}
-      className="@container flex flex-col gap-4 text-start items-start md:flex-row justify-between border-b border-zinc-200 py-8"
+      className="@container flex flex-col gap-4 text-start items-start md:flex-row justify-between font-family-secondary border-b border-zinc-200 last:border-none py-8"
     >
       <motion.h3 className="text-secondary flex-1 leading-none">
         {title}
       </motion.h3>
-      <div className="md:flex-2 text-base  ">
+      <div className="md:flex-2 text-base font-light flex flex-col">
         <div className="">{breakToParagraphs(description)}</div>
         {subpoints && subpoints.length > 0 && (
           <div className="mt-4">{renderSubPoints(subpoints)}</div>

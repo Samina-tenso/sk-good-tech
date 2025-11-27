@@ -6,12 +6,14 @@ const PrimaryButton = ({
   text,
   status,
   color,
+  props,
 }: {
   id?: string;
   status?: boolean;
   bgColor: string;
   color: string;
   text: string;
+  props?: string;
 }) => {
   return (
     <motion.button
@@ -23,13 +25,14 @@ const PrimaryButton = ({
         color: status ? "var(--color-stone-50)" : color,
         backdropFilter: status ? "blur(20px)" : "none",
       }}
-      className="w-fit  flex-wrap-none rounded-full  text-base py-1 px-4 hover:cursor-pointer top-0 right-0 "
+      className={`${props} w-fit flex-wrap-none rounded-full  text-base font-family-secondary py-2 px-4 hover:cursor-pointer  `}
       whileHover={{
         backgroundColor: "var(--color-teal)",
         color: "var(--color-stone-50)",
       }}
       whileTap={{
         backgroundColor: "var(--color-teal-dark)",
+        color: "var(--color-stone-50)",
       }}
     >
       {text}

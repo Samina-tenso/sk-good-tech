@@ -6,7 +6,7 @@ type ListProps = {
 };
 
 const List = ({ children }: ListProps) => {
-  return <ul className="max-w-[90%]">{children}</ul>;
+  return <ul className="md:max-w-[100%] lg:max-w-[90%]">{children}</ul>;
 };
 
 export default List;

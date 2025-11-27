@@ -1,10 +1,12 @@
+"use client";
+
 import React from "react";
 import hero from "../content/hero.json";
 import buttons from "../content/buttons.json";
 import Background from "../ui/assets/Background";
-import { sectionVariant } from "@/app/utils/globalAnimations";
+import { sectionVariant } from "../utils/index";
 import { AnimatePresence, motion } from "framer-motion";
-import { PrimaryButton } from "../ui/buttons";
+import { PrimaryButton, SecondaryButton } from "../ui/buttons/index";
 
 const Hero = () => {
   const buttonText = buttons.buttons;
@@ -12,7 +14,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="@container overflow-hidden flex flex-col  md:justify-start  relative h-[64vh] md:h-[100vh] z-0 bg-black text-stone-50  px-section-x-mobile md:px-section-x bg-center"
+      className="@container overflow-hidden flex flex-col  justify-center relative h-[80vh] md:h-[100vh] z-0 bg-black text-stone-50  bg-center px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
     >
       <AnimatePresence>
         {heroContent.map((item, index) => (
@@ -21,24 +23,33 @@ const Hero = () => {
             initial={"hidden"}
             animate={"visible"}
             variants={sectionVariant}
-            className="@container relative z-10 flex flex-col  text-center items-center top-[20vh]   space-y-4"
+            className="@container relative z-10 flex flex-col text-center items-center gap-4 md:gap-8"
           >
             <div className=" ">
-              <h1 className="text-primary md:max-w-[80cqw] font-primary">
+              <h1 className="text-primary md:max-w-[80cqw] font-family-primary">
                 {item.title}
               </h1>
             </div>
             <div className="pb-4">
-              <p className="text-ingress font-light  md:max-w-[45cqw] ">
+              <p className=" md:max-w-[45cqw] font-family-secondary text-ingress font-light">
                 {item.subtitle}
               </p>
             </div>
-            <PrimaryButton
-              id="hero-button"
-              text={buttonText.primary}
-              bgColor={"var(--color-stone-50)"}
-              color={"black"}
-            />
+            <div className="flex flex-col items-center md:flex-row gap-4">
+              <PrimaryButton
+                id="hero-button"
+                text={buttonText.primary}
+                bgColor={"var(--color-main-light)"}
+                color={"black"}
+              />
+              <SecondaryButton
+                id="hero-button-secondary"
+                text={buttonText.secondary}
+                bgColor={"var(--color-main-light)"}
+                color={"var(--color-main-light)"}
+                linkTarget="/#services"
+              />
+            </div>
           </motion.div>
         ))}
       </AnimatePresence>
@@ -47,9 +58,8 @@ const Hero = () => {
         lineColor={"#ffffff"}
         position="absolute"
       />
-      <div
-        className={`absolute inset-0 w-[100%] h-[100%] z-1 pointer-events-none bg-radial from-transparent to-[#000000]`}
-      />
+      <div className="absolute inset-0 w-[100%] h-[100%] z-0 pointer-events-none bg-linear-to-b from-zinc-900 from-10% via-teal-700 via-40% to-stone-50 to-100%" />
+      
     </section>
   );
 };

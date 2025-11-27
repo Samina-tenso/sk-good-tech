@@ -1,24 +1,23 @@
 import React from "react";
 import { fetchCaseBySlug, getCaseSlugs } from "../../data/cases";
-// Update the import path if the components are located elsewhere, for example:
 import { CaseBackground, CaseNotFound, CaseContent } from "../../ui/cases";
-import Background from "@/app/ui/assets/Background";
-import Cta from "@/app/components/Cta";
+import {Background} from "../../ui/assets/index";
+import {BackgroundWrapper} from "../../ui/assets/index";
+
 type Params = {
   params: Promise<{ slug: string }>;
 };
 
 export async function CasePage(props: Params) {
-  try {
+ 
     const params = await props.params;
-    const caseData = await fetchCaseBySlug(params.slug);
-    console.log("Fetched caseData:", caseData);
-    if (!caseData) {
-      return <CaseNotFound />;
-    }
-
-    console.log("Raw caseData:", caseData);
-    console.log("Case Details:", caseData.details);
+    const caseData = await fetchCaseBySlug(params.slug).then(data => data, ).catch(error => {
+    console.error("Error fetching case data:", error);
+    return null;
+  });
+  if (!caseData) {
+    return <CaseNotFound />;
+  }
 
     return (
       <div id="case-page" className="">
@@ -27,27 +26,15 @@ export async function CasePage(props: Params) {
             clientDetails={caseData.client}
             caseDetails={caseData.details}
           />
-          <div
-            id="case-background-overlay"
-            className="sticky top-0 left-0 w-full h-[80vh] bg-black -z-10"
-          >
-            <Background
-              lineColor="#ffffff"
-              position="absolute"
-              patternId="case-bg-tile"
-            />
-            <div
-              className={`absolute inset-0 w-[100%] h-[100%] z-1 pointer-events-none bg-radial from-transparent to-[#000000]`}
-            />
-          </div>
+         <BackgroundWrapper id="case-background-overlay " bgColor="transparent" >
+         <div className="absolute inset-0 w-[100%] h-[100%] z-0 pointer-events-none bg-linear-to-b from-main-dark from-10% via-teal-700 via-40% to-main-light to-100%" />
+
+         </BackgroundWrapper>
           <CaseContent {...caseData} />
         </main>
       </div>
     );
-  } catch (error) {
-    console.error("Error fetching case data:", error);
-    return <CaseNotFound />;
-  }
+
 }
 export async function generateStaticParams() {
   const slugs = await getCaseSlugs();

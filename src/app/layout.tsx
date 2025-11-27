@@ -1,13 +1,13 @@
+import React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Sans, Inter } from "next/font/google";
+import { IBM_Plex_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import Loading from "./loading";
-import { Nav, NavMobile } from "./components/Nav";
 import Footer from "./components/Footer";
-import NavigationWrapper from "./Hooks/navWrapper";
+import NavigationWrapper from "./components/Nav/navWrapper";
 const IbmPlexSans = IBM_Plex_Sans({
-  weight: ["400", "700"],
+  weight: ["200", "400", "700"],
   variable: "--font-ibm-plex-sans",
   subsets: ["latin"],
 });

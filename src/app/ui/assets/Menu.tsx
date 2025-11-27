@@ -1,5 +1,5 @@
 import React from "react";
-import { mix, motion } from "framer-motion";
+import { motion } from "framer-motion";
 
 const lineVariants = {
   visible: {
@@ -31,7 +31,7 @@ const MenuButton = ({
 }) => {
   return (
     <motion.button
-      className={`${open ? "hidden" : "block"} ml-auto w-[30px] h-[30px] top-0 right-0   `}
+      className={`${open ? "hidden" : "block"} ml-auto w-[25px] h-[25px] top-0 ml-auto   `}
       onClick={() => setState(!open)}
       aria-label="Menu Button"
       whileHover={{ color: "var(--color-teal)" }}
@@ -46,9 +46,9 @@ const MenuButton = ({
       >
         <motion.line
           variants={lineVariants}
-          y1={3}
+          y1={6}
           x2={100}
-          y2={3}
+          y2={6}
           stroke="currentColor"
           strokeWidth={strokeThickness}
           custom={1}
@@ -66,9 +66,9 @@ const MenuButton = ({
         />
         <motion.line
           variants={lineVariants}
-          y1={97}
+          y1={94}
           x2={100}
-          y2={97}
+          y2={94}
           stroke="currentColor"
           strokeWidth={strokeThickness}
           custom={2}

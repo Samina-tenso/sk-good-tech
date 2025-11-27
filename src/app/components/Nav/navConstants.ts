@@ -7,7 +7,7 @@ const NavLinks = [
   { name: "Home", href: "/#home", key: "Home" },
   { name: "Services", href: "/#services", key: "Services" },
   { name: "About", href: "/#about", key: "About" },
-  { name: "Cases", href: "/#cases", key: "Cases" },
+  { name: "Cases", href: "/cases", key: "Cases" },
 ];
 const navBgVariants = {
   clear: {
@@ -15,7 +15,7 @@ const navBgVariants = {
     transition: { duration: 0.3 },
   },
   colored: {
-    backgroundColor: "rgba(0, 0, 0, 0.23)",
+    backgroundColor: "rgba(0, 0, 0, 0.33)",
     backdropFilter: "blur(20px)",
     transition: { duration: 0.3 },
   },

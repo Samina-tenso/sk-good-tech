@@ -8,10 +8,10 @@ const Services = () => {
     <section
       id="services"
       key={"services"}
-      className="bg-stone-50 flex flex-col leading-[1] px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
+      className="bg-main-light flex flex-col leading-[1] my-section-y-mobile px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
     >
-      <div className="">
-        <h2 className="text-base "> Our Services</h2>
+      <div className="text-base">
+        <h2> Our Services</h2>
       </div>
       <List>
         {servicesList.map((s, index) => (

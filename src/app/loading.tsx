@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { Mark } from "./ui/assets/logos/Mark";
-import { motion, stagger } from "framer-motion";
+import { motion } from "framer-motion";
 
 function Loading() {
   const marksVariants = {

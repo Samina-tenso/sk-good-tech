@@ -17,6 +17,7 @@ interface CaseDataProps {
   slug: string;
   title: string;
   abstract: string;
+  image: string;
   url: string;
   client: ClientDetailsProps;
   details: CaseDetailsProps;

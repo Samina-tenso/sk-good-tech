@@ -2,6 +2,7 @@
 
 @theme {
   --font-family-secondary: "Inter", sans-serif;
+  --font-light: 200;
   --font-family-primary: "IBM Plex Sans", sans-serif;
   --text-primary: clamp(2.5rem, 6vw, 3.5rem);
   --leading-primary: 1.1;
@@ -10,17 +11,15 @@
   --text-ingress: clamp(1.25rem, 2.5vw, 1.5rem);
   --text-body: clamp(1rem, 1.5vw, 1.125rem);
   --text-detail: clamp(0.75rem, 1vw, 0.875rem);
+
+  --color-main-light: oklch(98.5% 0.001 106.423);
   --color-zinc-300: oklch(87.2% 0.01 258.338);
   --color-stone-200: oklch(0.8471 0.0392 261.48);
-  --color-stone-50-light: oklch(0.9647 0.0137 264.45 / 0.5);
-  --color-dark-blue: oklch(0.3704 0.0951 251.78);
-  --color-dark-green: oklch(0.4537 0.0736 192.34);
-  --color-light-green-hover: oklch(0.8385 0.0356 181.45);
-  --color-button-primary: oklch(0.4908 0.0568 192.25);
-  --color-background: oklch(98.5% 0.001 106.423);
+  --color-hover-light: oklch(0.95 0.01 260 / 0.5);
+  --color-main-dark: oklch(21% 0.006 285.885);
   --color-dark-green-hover: oklch(0.7298 0.0451 194.38);
-  --color-teal: oklch(0.6 0.2 190);
-  --color-teal-dark: oklch(0.5 0.2 190);
+  --color-teal: oklch(70.4% 0.14 182.503);
+  --color-teal-dark: oklch(60% 0.118 184.704);
 
   --padding-section-x: 6rem;
   --padding-section-y: 6rem;
@@ -34,6 +33,8 @@
   --margin-section-title-mobile: 2rem;
 
   --aspect-ratio-square: 1 / 1;
+
+
 }
 
 :root {
