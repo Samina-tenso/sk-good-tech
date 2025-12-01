@@ -15,6 +15,7 @@ const BaseLink = ({
   text,
   linkTarget,
   props,
+  textSize
 }: {
   id?: string;
   children?: React.ReactNode;
@@ -23,7 +24,8 @@ const BaseLink = ({
   size?: string;
   onClick?: () => void;
   text: string;
-  linkTarget: string;
+  linkTarget: string
+  textSize?: string;
 }) => {
   
   const pathname = usePathname();
@@ -70,7 +72,7 @@ const BaseLink = ({
       }}
       className={`${props}  z-1 inline-flex inline-flex-col gap-4  items-center font-family-secondary hover:cursor-pointer `}
     >
-      <p className="text-base"> {text}</p>
+      <p className={`${textSize ? textSize : "text-base"}`}> {text}</p>
       {children}
     </motion.a>
   );

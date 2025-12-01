@@ -8,9 +8,9 @@ const Services = () => {
     <section
       id="services"
       key={"services"}
-      className="flex flex-col gap-[8vh] leading-none  bg-gradient-to-b from-zinc-100 from-10% to-main-light to-90% my-section-y-mobile px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
+      className="flex flex-col  leading-none  bg-gradient-to-b from-zinc-100 from-10% to-main-light to-90% my-section-y-mobile px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
     >
-      <div className="text-secondary font-family-primary mb-8 w-full items-center justify-center flex">
+      <div className=" flex items-center md:justify-center my-[4vh] w-full text-secondary font-family-primary">
         <h2> Our Services</h2>
       </div>
       <List>

@@ -2,6 +2,7 @@
 import React from "react";
 //import {ImageWrapper} from "../images/index";
 import { motion } from "framer-motion";
+import { itemVariant } from "../../utils/index";
 
 type CaseCardProps = {
   title: string;
@@ -14,6 +15,9 @@ type CaseCardProps = {
 export const CaseCard = ({ title, abstract, image, children, key }: CaseCardProps) => {
   return (
     <motion.div
+      variants={itemVariant}
+      initial="hidden"
+      animate="visible"
       key={key}
       whileHover={{ scale: 1.02}}
       className="relative group flex flex-col gap-[8vh] aspect-[26/32] justify-end p-8 rounded-sm text-stone-50 hover:cursor-pointer"

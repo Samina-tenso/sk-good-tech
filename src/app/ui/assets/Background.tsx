@@ -34,11 +34,12 @@ const Background = ({ patternId, lineColor, position, patternsize }: BackgroundP
           initial={{ opacity: 0.1 }}
           animate={isInView ? {
             opacity: [
-              0.05,
               0.1,
               0.15,
-              0.2,
-              0.1
+              0.05,
+              0.1,
+              0.05,
+              0.15
             ],
           } : {opacity: 0.1}}
           transition={{
@@ -59,12 +60,11 @@ const Background = ({ patternId, lineColor, position, patternsize }: BackgroundP
           initial={{ opacity: 0.1 }}
           animate={isInView ? {
             opacity: [
-              0.05,
-              0.1,
               0.25,
               0.2,
-              0.3,
-              0.1
+              0.25,
+              0.25,
+              0.2,   
             ],
           } : {opacity: 0.1}}
           transition={{

@@ -30,7 +30,7 @@ const CtaText = () => {
         variants={sectionVariant}
         className="flex flex-col leading-none gap-[4vh]  text-center w-full"
       >
-          <p className=" text-ingress font-light font-family-secondary text-stone-400">
+          <p className=" text-ingress font-light font-family-secondary text-neutral-400">
           Schedule a free consultation with us to explore how we can help you
           build smarter solutions together.
         </p>

@@ -76,8 +76,8 @@ const Hero = () => {
         lineColor={"#ffffff"}
         position="absolute"
       />
-      {/* <div className="absolute inset-0 w-full h-full -z-10 pointer-events-none bg-linear-to-b from-zinc-900 from-30% via-teal-700 via-60% to-stone-50 to-100%" /> */}
-    
+       <div className="absolute inset-0 w-full h-full  pointer-events-none mask-y-from-50% mask-y-to-90% bg-gradient-to-b from-transparent to-black" />
+
     </section>
   );
 };
