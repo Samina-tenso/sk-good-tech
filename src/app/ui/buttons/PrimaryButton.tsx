@@ -7,8 +7,9 @@ const PrimaryButton = ({
   status,
   color,
   props,
+  id
 }: {
-  id?: string;
+  id: string;
   status?: boolean;
   bgColor: string;
   color: string;
@@ -17,8 +18,7 @@ const PrimaryButton = ({
 }) => {
   return (
     <motion.button
-      id="primary-button"
-      key="primary button"
+      aria-label={id}
       onClick={() => (window.location.href = "mailto:sathvik@skgood.tech")}
       style={{
         backgroundColor: status ? "rgb(0, 0, 0, 0.33)" : bgColor,

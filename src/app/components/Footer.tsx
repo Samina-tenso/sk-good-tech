@@ -30,7 +30,7 @@ const Footer = () => {
               build smarter solutions together.
             </p>
             <PrimaryButton
-              key={"footer-email-button"}
+              id="footer-email-button"
               color="var(--color-main-dark)"
               text="Get in Touch"
               bgColor="var(--color-main-light)"

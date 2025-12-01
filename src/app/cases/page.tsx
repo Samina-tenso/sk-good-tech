@@ -28,10 +28,10 @@ export default async function casesPage() {
   return (
     <section
       id="cases-page"
-      className=" bg-main-dark relative px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
+      className="bg-main-dark relative px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
     >
-      <div className=" flex flex-col text-main-light pb-16 mt-[16vh] md:pb-24 ">
-        <h1 className=" text-primary font-family-primary mr-auto text-left ">
+      <div className="flex flex-col text-main-light pb-16 mt-[16vh] md:pb-24 ">
+        <h1 className="text-primary font-family-primary mr-auto text-left ">
           All Cases
         </h1>
       </div>
@@ -50,7 +50,8 @@ export default async function casesPage() {
             key={index}
           >
             <BaseLink
-              key={"case-secondary-button"}
+              id={`case-${index}-learn-more-button`}
+              key={`case-${index}-button`}
               color="var(--color-main-light)"
               linkTarget={`cases/${c.slug}`}
               text="Learn More"

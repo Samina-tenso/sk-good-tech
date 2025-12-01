@@ -20,10 +20,11 @@ const Cases = ({ cases }: CasesProps) => {
           <br /> measurable impact
         </h2>
         <SecondaryButton
-          key={"all-cases-button"}
+          id="all-cases-button"
+          key="all-cases-button"
           color="stone-50"
           bgColor="var(--color-stone-50)"
-          linkTarget={`cases`}
+          linkTarget="cases"
           text="View All Cases"
         >
           <ArrowSVG color="currentColor" />
@@ -38,7 +39,8 @@ const Cases = ({ cases }: CasesProps) => {
             key={index}
           >
             <BaseLink
-              key={"case-secondary-button"}
+              id={`case-${index}-learn-more-button`}
+              key={`case-${index}-button`}
               color="var(--color-stone-50)"
               linkTarget={`cases/${c.slug}`}
               text="Learn More"

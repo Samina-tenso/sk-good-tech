@@ -47,6 +47,8 @@ const BaseLink = ({
       href={linkTarget}
       key={linkTarget}
       id={id}
+      aria-label={id}
+      aria-current={isActive ? "page" : undefined}
       onClick={onClick}
       style={{
         backgroundColor: "transparent",

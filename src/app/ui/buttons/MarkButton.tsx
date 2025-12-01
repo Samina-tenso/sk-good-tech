@@ -18,6 +18,7 @@ const MarkButton = ({
     <motion.button
       name={name}
       id="mark"
+      aria-label={name}
       style={{ width: `${width}px` }}
       className={`hover:cursor-pointer  h-auto items-center ${props} `}
       onClick={() => (window.location.href = linkTarget)}

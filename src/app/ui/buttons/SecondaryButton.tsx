@@ -28,7 +28,7 @@ const SecondaryButton = ({
         border: `1px solid var(--color-teal-dark)`,
       }}
       id={id}
-      key="secondary button"
+      aria-label={id}
       onClick={() => (window.location.href = linkTarget)}
       className={` text-${color} w-fit h-fit px-4 py-2 rounded-full text-base border-1 border-${bgColor}/20 hover:cursor-pointer bg-${bgColor}/10 backdrop-blur-[1px]`}
     >

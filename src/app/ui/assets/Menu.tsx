@@ -33,7 +33,7 @@ const MenuButton = ({
     <motion.button
       className={`${open ? "hidden" : "block"} ml-auto w-[25px] h-[25px] top-0 ml-auto   `}
       onClick={() => setState(!open)}
-      aria-label="Menu Button"
+      aria-label="Open menu button"
       whileHover={{ color: "var(--color-teal)" }}
       initial={{ color: lineColor }}
     >
@@ -92,7 +92,7 @@ const MenuCloseButton = ({
     <motion.button
       className={` ${open ? "block" : "hidden"} ml-auto w-[30px] h-[30px]  top-0 right-0 `}
       onClick={() => setState(!open)}
-      aria-label="Menu Close Button"
+      aria-label="Close menu button"
       whileHover={{ color: "var(--color-teal)" }}
       initial={{ color: lineColor }}
     >
