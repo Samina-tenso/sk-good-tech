@@ -15,13 +15,20 @@ type CaseGridProps = {
   bgColor?: string;
 };
 
-const CaseGrid = ({ bgColor, id, children, props}: CaseGridProps) => {
+const CaseGrid = ({ bgColor, id, children, props }: CaseGridProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-    return (
-              <motion.div variants={sectionVariant} ref={ref} initial="hidden" animate={isInView ? "visible" : "hidden"} id={id} className={`${props} ${bgColor} relative grid grid-cols-1 justify-items-center gap-[8vw] sm:grid-cols-2 xl:grid-cols-3  w-full`}>
-              {children}
-              </motion.div>
-    );
-  }; 
-  export default CaseGrid;
+  return (
+    <motion.div
+      variants={sectionVariant}
+      ref={ref}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      id={id}
+      className={`${props} ${bgColor} relative grid grid-cols-1 justify-items-center gap-[8vw] sm:grid-cols-2 xl:grid-cols-3  w-full`}
+    >
+      {children}
+    </motion.div>
+  );
+};
+export default CaseGrid;

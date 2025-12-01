@@ -8,43 +8,48 @@ import { ArrowSVG } from "../ui/assets/index";
 type CasesProps = {
   cases: CaseDataProps[];
 };
-const Cases = ({cases}: CasesProps) => {
-    return (
-      <section
-        id="cases-section"
-        className=" bg-main-dark w-full px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
-      >
-        <CaseGridHeader>
-          <h2 className="text-primary font-family-primary mr-auto text-left text-stone-50">
-            Intelligent solutions,<br/> measurable impact
-          </h2>
-          <SecondaryButton
-            key={"all-cases-button"}
-            color="stone-50"
-            bgColor="var(--color-stone-50)"
-            linkTarget={`cases`}
-            text="View All Cases"
+const Cases = ({ cases }: CasesProps) => {
+  return (
+    <section
+      id="cases-section"
+      className=" bg-main-dark w-full px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
+    >
+      <CaseGridHeader>
+        <h2 className="text-primary font-family-primary mr-auto text-left text-stone-50">
+          Intelligent solutions,
+          <br /> measurable impact
+        </h2>
+        <SecondaryButton
+          key={"all-cases-button"}
+          color="stone-50"
+          bgColor="var(--color-stone-50)"
+          linkTarget={`cases`}
+          text="View All Cases"
+        >
+          <ArrowSVG color="currentColor" />
+        </SecondaryButton>
+      </CaseGridHeader>
+      <CaseGrid cases={cases} id="case-section-grid">
+        {cases.slice(0, 3).map((c, index) => (
+          <CaseCard
+            title={c.title}
+            abstract={c.abstract}
+            image={c.image}
+            key={index}
           >
-            <ArrowSVG color="currentColor" />
-          </SecondaryButton>
-        </CaseGridHeader>
-        <CaseGrid cases={cases} id="case-section-grid">
-          {cases.slice(0, 3).map((c, index) => (
-              <CaseCard title={c.title} abstract={c.abstract} image={c.image} key={index}>
-                <BaseLink
-                  key={"case-secondary-button"}
-                  color="var(--color-stone-50)"
-                  linkTarget={`cases/${c.slug}`}
-                  text="Learn More"
-                >
-                  <ArrowSVG color="currentColor" />
-                </BaseLink>
-              </CaseCard>
-          ))}
-        </CaseGrid>
-      </section>
-    );
-  };
-  
-  export default Cases;
-  
+            <BaseLink
+              key={"case-secondary-button"}
+              color="var(--color-stone-50)"
+              linkTarget={`cases/${c.slug}`}
+              text="Learn More"
+            >
+              <ArrowSVG color="currentColor" />
+            </BaseLink>
+          </CaseCard>
+        ))}
+      </CaseGrid>
+    </section>
+  );
+};
+
+export default Cases;

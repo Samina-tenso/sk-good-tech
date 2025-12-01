@@ -10,10 +10,12 @@ import { CaseDataProps } from "./types";
 
 const getCases = async () => {
   try {
-    const cases: CaseDataProps[] = await fetchAllCases().then(data => data).catch(error => {
-      console.error("Error fetching cases:", error);
-      return [];
-    });
+    const cases: CaseDataProps[] = await fetchAllCases()
+      .then((data) => data)
+      .catch((error) => {
+        console.error("Error fetching cases:", error);
+        return [];
+      });
     return cases;
   } catch (error) {
     console.error("Error in getCases:", error);
@@ -31,7 +33,7 @@ export default async function Home() {
         <Ingress />
         <Services />
         <Cases cases={cases} />
-        
+
         <Cta />
       </main>
     </div>

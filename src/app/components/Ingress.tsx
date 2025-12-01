@@ -4,7 +4,7 @@ import React from "react";
 import ingress from "../content/ingress.json";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import  {sectionVariant}  from "../utils/index";
+import { sectionVariant } from "../utils/index";
 
 const Ingress = () => {
   const paragraphList = ingress.ingress;
@@ -22,17 +22,22 @@ const Ingress = () => {
         variants={sectionVariant}
         className="h-fit flex  justify-between flex-col md:flex-row font-family-secondary my-section-y-mobile px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
       >
-        <h2 className="text-secondary font-family-primary flex-1  leading-none">About</h2>
-       <div className="flex-2 flex flex-col gap-[8vh] "> {paragraphList.map((p, index) => (
-          <motion.p
-            key={index}
-            className=" text-ingress font-family-secondary "
-          >
-            {p.paragraph}
-          </motion.p>
-        ))}</div>
+        <h2 className="text-secondary font-family-primary flex-1  leading-none">
+          About
+        </h2>
+        <div className="flex-2 flex flex-col gap-[8vh] ">
+          {" "}
+          {paragraphList.map((p, index) => (
+            <motion.p
+              key={index}
+              className=" text-ingress font-family-secondary "
+            >
+              {p.paragraph}
+            </motion.p>
+          ))}
+        </div>
       </motion.section>
     </AnimatePresence>
   );
 };
-export default Ingress; 
+export default Ingress;

@@ -1,11 +1,15 @@
 import React from "react";
 type BackgroundWrapperProps = {
-   id: string;
+  id: string;
   children: React.ReactNode;
   bgColor: string;
 };
 
-const BackgroundWrapper = ({ id, children, bgColor }: BackgroundWrapperProps) => {
+const BackgroundWrapper = ({
+  id,
+  children,
+  bgColor,
+}: BackgroundWrapperProps) => {
   return (
     <div
       id={id}

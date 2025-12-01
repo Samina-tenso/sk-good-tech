@@ -3,7 +3,7 @@ import React from "react";
 import { PrimaryButton } from "../ui/buttons/index";
 import { MarkWhite } from "../ui/assets/logos/Mark";
 import { TextWhite } from "../ui/assets/logos/Text";
-import { BaseLink} from "../ui/buttons/index";
+import { BaseLink } from "../ui/buttons/index";
 import { NavLinks } from "./Nav";
 
 const Footer = () => {
@@ -12,16 +12,15 @@ const Footer = () => {
       {/* Content */}
 
       <div className="@container z-1 flex flex-col gap-8 mt-8 md:flex-row items-start md:justify-between min-gap-2 text-base  ">
-        
         <div className="flex flex-col h-fit gap-8">
-        <div className="flex items-center space-x-4  pb-4 h-fit">
-          <div>
-            <MarkWhite />
+          <div className="flex items-center space-x-4  pb-4 h-fit">
+            <div>
+              <MarkWhite />
+            </div>
+            <div>
+              <TextWhite />
+            </div>
           </div>
-          <div>
-            <TextWhite />
-          </div>
-        </div>
           <div className="gap-4 md:gap-8 flex flex-col  md:max-w-[45vw] font-secondary">
             <h2 className="text-secondary font-family-primary">
               Have a project in mind?{" "}
@@ -36,7 +35,7 @@ const Footer = () => {
               text="Get in Touch"
               bgColor="var(--color-main-light)"
             />
-            </div>
+          </div>
         </div>
         <div className="flex flex-col gap-8 ">
           <h4 className=" text-base ">Navigation</h4>
@@ -52,8 +51,14 @@ const Footer = () => {
           </div>
         </div>
       </div>
-  <div className="absolute inset-0 -z-10 h-full w-full" style={{ background: "radial-gradient(ellipse at 150% 100%, var(--color-main-light) 0%, var(--color-zinc-300) 35%, var(--color-teal-700) 70%, var(--color-main-dark) 100%)" }}></div>
-  </footer>
+      <div
+        className="absolute inset-0 -z-10 h-full w-full"
+        style={{
+          background:
+            "radial-gradient(ellipse at 150% 100%, var(--color-main-light) 0%, var(--color-zinc-300) 35%, var(--color-teal-700) 70%, var(--color-main-dark) 100%)",
+        }}
+      ></div>
+    </footer>
   );
 };
 

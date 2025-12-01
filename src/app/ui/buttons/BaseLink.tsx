@@ -11,7 +11,7 @@ const BaseLink = ({
   text,
   linkTarget,
   props,
-  textSize
+  textSize,
 }: {
   id?: string;
   children?: React.ReactNode;
@@ -20,10 +20,9 @@ const BaseLink = ({
   size?: string;
   onClick?: () => void;
   text: string;
-  linkTarget: string
+  linkTarget: string;
   textSize?: string;
 }) => {
-  
   const pathname = usePathname();
   const [hash, setHash] = useState("");
 
@@ -36,12 +35,11 @@ const BaseLink = ({
   }, []);
 
   const linkUrl = new URL(linkTarget, "http://localhost"); // parses hash safely
-  const hrefPath = linkUrl.pathname;   // "/", "/cases"
-  const hrefHash = linkUrl.hash;       // "#home", "#services", "#about"
+  const hrefPath = linkUrl.pathname; // "/", "/cases"
+  const hrefHash = linkUrl.hash; // "#home", "#services", "#about"
 
   const isActive =
-    pathname === hrefPath &&
-    (hrefHash === "" || hrefHash === hash);
+    pathname === hrefPath && (hrefHash === "" || hrefHash === hash);
 
   console.log("pathname:", pathname, "href:", linkTarget, "hash:", hash);
   return (
@@ -52,7 +50,7 @@ const BaseLink = ({
       onClick={onClick}
       style={{
         backgroundColor: "transparent",
-        color: `${isActive? "var(--color-neutral-300)  " :  color}`,
+        color: `${isActive ? "var(--color-neutral-300)  " : color}`,
         fontSize: `var(--text-${size})`,
       }}
       initial="rest"

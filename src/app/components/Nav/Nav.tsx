@@ -9,7 +9,7 @@ import { navBgVariants, navLinkVariants, NavLinks } from "./index";
 const Nav = () => {
   const { clear } = useNavScroll();
   const buttonText = buttons.buttons;
-  
+
   return (
     <nav>
       <motion.main

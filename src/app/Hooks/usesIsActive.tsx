@@ -13,17 +13,27 @@ export function useIsActive(activeLink: string): boolean {
 
       // normalize target: split into path and hash parts
       const targetPath = activeLink.split("#")[0] || ""; // e.g. "/about" or "/"
-      const targetHash = activeLink.split("#")[1] ? `/#${activeLink.split("#")[1]}` : ""; // e.g. "#section"
+      const targetHash = activeLink.split("#")[1]
+        ? `/#${activeLink.split("#")[1]}`
+        : ""; // e.g. "#section"
 
-      console.log("Current pathname:", pathname, "Link target:", activeLink, "hash:", hash);
+      console.log(
+        "Current pathname:",
+        pathname,
+        "Link target:",
+        activeLink,
+        "hash:",
+        hash
+      );
 
       if (
         // match full path (ignoring hash)
         (pathname && targetPath && pathname.endsWith(targetPath)) ||
-
         // only check includes when we actually have a meaningful pathname (avoid empty string)
-        (pathname && pathname !== "/" && targetPath && targetPath.includes(pathname)) ||
-
+        (pathname &&
+          pathname !== "/" &&
+          targetPath &&
+          targetPath.includes(pathname)) ||
         // exact hash match (#section)
         (targetHash && hash === targetHash)
       ) {

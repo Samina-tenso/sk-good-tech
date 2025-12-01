@@ -7,7 +7,6 @@ const SecondaryButton = ({
   text,
   color,
   bgColor,
-  
 }: {
   id?: string;
   children?: React.ReactNode;
@@ -15,7 +14,6 @@ const SecondaryButton = ({
   text: string;
   color: string;
   bgColor: string;
-
 }) => {
   return (
     <motion.button
@@ -23,7 +21,6 @@ const SecondaryButton = ({
         color: `${color}`,
         backgroundColor: "var(--color-hover-light)",
         border: `1px solid ${color}`,
-    
       }}
       whileTap={{
         color: "var(--color-main-light)",

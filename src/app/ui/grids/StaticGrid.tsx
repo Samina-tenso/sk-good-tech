@@ -4,9 +4,8 @@
 // import { BaseLink } from "../buttons/index";
 // import {ArrowSVG} from "../assets/index";
 
-
 // export const StaticGrid = () => {
-//   return (  
+//   return (
 // <div className="grid grid-cols-1 md:grid-cols-3 divide-x-1 divide-zinc-200 ">
 // {cases.cases.map((c, index) => (
 //   <div

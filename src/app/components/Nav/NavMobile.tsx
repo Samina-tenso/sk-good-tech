@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { MarkButton, BaseLink} from "../../ui/buttons";
+import { MarkButton, BaseLink } from "../../ui/buttons";
 import { MenuButton, MenuCloseButton } from "../../ui/assets/Menu";
 import { navBgVariants } from "./navConstants";
 import { NavLinks } from "./navConstants";

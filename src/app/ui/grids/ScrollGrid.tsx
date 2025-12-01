@@ -1,9 +1,7 @@
-
 // import React from "react";
 // import {CaseCard} from "../cases/index";
 // import {BaseLink} from "../buttons/index";
 // import {ArrowSVG} from "../assets/index";
-
 
 // const ScrollGrid = ({ batched }: { batched: { cases: Array<{ title: string; abstract: string; slug: string }> }[] }) => {
 //   return (

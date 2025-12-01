@@ -28,16 +28,12 @@ const Hero = () => {
             className="@container relative z-10 flex flex-col text-center items-center mt-[6.3rem] gap-8 md:gap-8"
           >
             <div className="text-primary md:max-w-[80cqw] font-family-primary">
-              <h1>
-                {item.title}
-              </h1>
+              <h1>{item.title}</h1>
             </div>
             <div className="md:max-w-[45cqw] font-family-secondary text-ingress font-light text-neutral-300">
-              <p>
-                {item.subtitle}
-              </p>
+              <p>{item.subtitle}</p>
             </div>
-         
+
             <div className="flex flex-col items-center md:flex-row gap-8 w-full justify-center mt-4">
               <PrimaryButton
                 id="hero-button"
@@ -52,7 +48,6 @@ const Hero = () => {
                 color={"var(--color-main-light)"}
                 linkTarget="/#services"
               />
-              
             </div>
             <div className=" mt-8 self-end">
               <BaseLink
@@ -64,20 +59,17 @@ const Hero = () => {
               >
                 <ArrowSVG color="currentColor" direction="rotate-135" />
               </BaseLink>
-
-              </div>
+            </div>
           </motion.div>
-          
         ))}
       </AnimatePresence>
       <Background
-      patternsize={2}
+        patternsize={2}
         patternId="hero-bg-tile"
         lineColor={"#ffffff"}
         position="absolute"
       />
-       <div className="absolute inset-0 w-full h-full  pointer-events-none mask-y-from-50% mask-y-to-90% bg-gradient-to-b from-transparent to-black" />
-
+      <div className="absolute inset-0 w-full h-full  pointer-events-none mask-y-from-50% mask-y-to-90% bg-gradient-to-b from-transparent to-black" />
     </section>
   );
 };

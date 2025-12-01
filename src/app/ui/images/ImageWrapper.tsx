@@ -6,7 +6,6 @@ interface ImageWrapperProps {
   src: string;
   alt: string;
   className?: string;
- 
 }
 
 const ImageWrapper = ({ src, alt, className }: ImageWrapperProps) => {

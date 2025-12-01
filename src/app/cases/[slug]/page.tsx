@@ -1,39 +1,38 @@
 import React from "react";
 import { fetchCaseBySlug, getCaseSlugs } from "../../data/cases";
 import { CaseBackground, CaseNotFound, CaseContent } from "../../ui/cases";
-import {BackgroundWrapper} from "../../ui/assets/index";
+import { BackgroundWrapper } from "../../ui/assets/index";
 
 type Params = {
   params: Promise<{ slug: string }>;
 };
 
 export async function CasePage(props: Params) {
- 
-    const params = await props.params;
-    const caseData = await fetchCaseBySlug(params.slug).then(data => data, ).catch(error => {
-    console.error("Error fetching case data:", error);
-    return null;
-  });
+  const params = await props.params;
+  const caseData = await fetchCaseBySlug(params.slug)
+    .then((data) => data)
+    .catch((error) => {
+      console.error("Error fetching case data:", error);
+      return null;
+    });
   if (!caseData) {
     return <CaseNotFound />;
   }
 
-    return (
-      <div id="case-page">
-        <main className="relative">
-          <CaseBackground
-            clientDetails={caseData.client}
-            caseDetails={caseData.details}
-          />
-         <BackgroundWrapper id="case-background-overlay " bgColor="transparent" >
-         <div className=" inset-0 w-full h-[100vh]  pointer-events-none bg-linear-to-b from-main-dark from-10% via-teal-700 via-40% to-main-light to-100%" />
-
-         </BackgroundWrapper>
-          <CaseContent {...caseData} />
-        </main>
-      </div>
-    );
-
+  return (
+    <div id="case-page">
+      <main className="relative">
+        <CaseBackground
+          clientDetails={caseData.client}
+          caseDetails={caseData.details}
+        />
+        <BackgroundWrapper id="case-background-overlay " bgColor="transparent">
+          <div className=" inset-0 w-full h-[100vh]  pointer-events-none bg-linear-to-b from-main-dark from-10% via-teal-700 via-40% to-main-light to-100%" />
+        </BackgroundWrapper>
+        <CaseContent {...caseData} />
+      </main>
+    </div>
+  );
 }
 export async function generateStaticParams() {
   const slugs = await getCaseSlugs();

@@ -15,7 +15,7 @@ export async function fetchAllCases(): Promise<CaseDataProps[]> {
     const cases = filenames.map((filename) => {
       const filePath = path.join(caseDirectory, filename);
       const fileContent = fs.readFileSync(filePath, "utf8");
-     
+
       return JSON.parse(fileContent) as CaseDataProps;
     });
     return cases;
