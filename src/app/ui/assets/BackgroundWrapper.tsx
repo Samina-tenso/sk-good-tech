@@ -9,7 +9,7 @@ const BackgroundWrapper = ({ id, children, bgColor }: BackgroundWrapperProps) =>
   return (
     <div
       id={id}
-      className={`sticky top-0 left-0 w-full h-[100vh] bg-${bgColor} -z-10 pointer-events-none overflow-hidden`}
+      className={`sticky top-0 left-0 w-full h-full bg-${bgColor} -z-10 pointer-events-none overflow-hidden`}
     >
       {children}
     </div>

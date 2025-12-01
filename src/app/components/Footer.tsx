@@ -8,7 +8,7 @@ import { NavLinks } from "./Nav";
 
 const Footer = () => {
   return (
-    <footer className="relative h-fit bg-transparent text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y overflow-hidden">
+    <footer className="relative h-[100vh] bg-transparent text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y overflow-hidden">
       {/* Content */}
 
       <div className="@container z-1 flex flex-col gap-8 mt-8 md:flex-row items-start md:justify-between min-gap-2 text-base  ">
@@ -22,7 +22,7 @@ const Footer = () => {
             <TextWhite />
           </div>
         </div>
-          <div className="  gap-4 md:gap-8 flex flex-col  md:max-w-[45vw] font-secondary">
+          <div className="gap-4 md:gap-8 flex flex-col  md:max-w-[45vw] font-secondary">
             <h2 className="text-secondary font-family-primary">
               Have a project in mind?{" "}
             </h2>{" "}
@@ -52,8 +52,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="absolute inset-0 w-[100%] h-[100%] -z-10 pointer-events-none bg-linear-to-b from-main-dark from-30% via-teal-700 via-60% to-main-light to-100%" />
-
+      <div className=" absolute inset-0 -z-10 bg-[radial-gradient(ellipse_300%_60%_at_bottom,_var(--color-main-light),_var(--color-zinc-300),_var(--color-teal)20%,_var(--color-main-dark)60%)] h-full w-full"></div>
     </footer>
   );
 };

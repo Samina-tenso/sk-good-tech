@@ -1,39 +1,81 @@
+"use client";
 import React from "react";
+import { inView, motion, useInView } from "framer-motion";
 type BackgroundProps = {
   lineColor: string;
-  position?: string;
-  patternId?: string;
+  position: string;
+  patternId: string;
+  patternsize: number;
 };
 
-const Background = ({ patternId, lineColor, position }: BackgroundProps) => {
+const Background = ({ patternId, lineColor, position, patternsize }: BackgroundProps) => {
+  const ref = React.useRef(null);
+  const isInView = useInView(ref);
+  const lines = Array.from({ length: 100 });
   return (
-    <div
-      className={` ${position} inset-0 w-[100%] h-[100%] pointer-events-none bg-center z-0`}
+     <div
+     ref={ref}
+      id={patternId}
+       className={` ${position} inset-0 w-full h-full pointer-events-none bg-center z-0`}
     >
-      <svg className="h-[100%] w-[100%] z-0" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          {/* adjust width/height to the tile size you want */}
-          <pattern
-            id={patternId}
-            patternUnits="userSpaceOnUse"
-            width="40"
-            height="40"
-          >
-            <g>
-              <path
-                d="M0 0H40M0 20H40M0 40H40M0 0V40M20 0V40M40 0V40"
-                fill="none"
-                stroke={lineColor}
-                opacity="0.2"
-                strokeWidth={1}
-              />
-            </g>
-          </pattern>
-        </defs>
+      <svg
+        className="w-full h-full"
+        viewBox="0 0 200 200"
+        preserveAspectRatio="xMidYMid slice"
+        strokeWidth="0.25"
+        shapeRendering="crispEdges"
+      >
+        {/* Horizontal lines */}
+        {lines.map((_, i) => (
+          <motion.path
+          key={`h-${i}`}
+          d={`M0 ${i * patternsize} H200 `}
+          stroke={lineColor}
+          initial={{ opacity: 0.1 }}
+          animate={isInView ? {
+            opacity: [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.1
+            ],
+          } : {opacity: 0.1}}
+          transition={{
+            duration: 4,
+            repeat: Infinity ,
+            repeatType: "mirror",
+            delay: i * 0.12, // stagger shimmer sweep
+          }}
+        />
+      ))}
 
-        {/* fill the whole area with the repeating tile */}
-        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-      </svg>
+      {/* Vertical lines */}
+      {lines.map((_, i) => (
+        <motion.path
+          key={`v-${i}`}
+          d={`M${i * patternsize} 0 V400`}
+          stroke={lineColor}
+          initial={{ opacity: 0.1 }}
+          animate={isInView ? {
+            opacity: [
+              0.05,
+              0.1,
+              0.25,
+              0.2,
+              0.3,
+              0.1
+            ],
+          } : {opacity: 0.1}}
+          transition={{
+            duration: 4.5,
+            repeat: Infinity,
+            repeatType: "mirror",
+            delay: i * 0.14, // slightly different stagger for verticals
+          }}
+        />
+      ))}
+    </svg>
     </div>
   );
 };

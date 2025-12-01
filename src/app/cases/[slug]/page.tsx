@@ -20,14 +20,14 @@ export async function CasePage(props: Params) {
   }
 
     return (
-      <div id="case-page" className="">
+      <div id="case-page">
         <main className="relative">
           <CaseBackground
             clientDetails={caseData.client}
             caseDetails={caseData.details}
           />
          <BackgroundWrapper id="case-background-overlay " bgColor="transparent" >
-         <div className="absolute inset-0 w-[100%] h-[100%] z-0 pointer-events-none bg-linear-to-b from-main-dark from-10% via-teal-700 via-40% to-main-light to-100%" />
+         <div className=" inset-0 w-full h-[100vh]  pointer-events-none bg-linear-to-b from-main-dark from-10% via-teal-700 via-40% to-main-light to-100%" />
 
          </BackgroundWrapper>
           <CaseContent {...caseData} />

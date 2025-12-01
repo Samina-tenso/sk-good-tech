@@ -29,8 +29,9 @@ export default async function Home() {
       <main className="pb-section-y-mobile md:pb-section-y">
         <Hero />
         <Ingress />
-        <Cases cases={cases} />
         <Services />
+        <Cases cases={cases} />
+        
         <Cta />
       </main>
     </div>

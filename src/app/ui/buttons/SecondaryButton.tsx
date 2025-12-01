@@ -7,6 +7,7 @@ const SecondaryButton = ({
   text,
   color,
   bgColor,
+  
 }: {
   id?: string;
   children?: React.ReactNode;
@@ -14,6 +15,7 @@ const SecondaryButton = ({
   text: string;
   color: string;
   bgColor: string;
+
 }) => {
   return (
     <motion.button
@@ -31,10 +33,10 @@ const SecondaryButton = ({
       id={id}
       key="secondary button"
       onClick={() => (window.location.href = linkTarget)}
-      className={` text-${color} w-fit flex-none px-4 py-2 rounded-full text-base border-1 border-${bgColor}/20 hover:cursor-pointer bg-${bgColor}/10 backdrop-blur-[1px]  `}
+      className={` text-${color} w-fit h-fit px-4 py-2 rounded-full text-base border-1 border-${bgColor}/20 hover:cursor-pointer bg-${bgColor}/10 backdrop-blur-[1px]`}
     >
-      <div className="flex gap-4 h-[24px]  items-center">
-        <p>{text}</p>
+      <div className={`flex flex-row gap-4 items-center`}>
+        <p className="flex-none">{text}</p>
         {children}
       </div>
     </motion.button>

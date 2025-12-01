@@ -1,16 +1,15 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-const ArrowSVG = ({ color }: { color: string }) => (
-  <motion.div
+
+type ArrowProps = {
+  color: string;
+  direction?: string;
+};
+const ArrowSVG = ({ color, direction }: ArrowProps) => (
+  <div
     id="arrow-wrapper"
-    className="h-[20px] w-[20px]"
-    initial="rest"
-    variants={{
-      rest: { scale: 1 },
-      hover: { scale: 1.05 },
-    }}
-    transition={{ duration: 0.15, ease: "easeInOut" }}
+    className={`h-[20px] w-[20px] ${direction}`}
   >
     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -21,6 +20,6 @@ const ArrowSVG = ({ color }: { color: string }) => (
         strokeLinejoin="round"
       />
     </svg>
-  </motion.div>
+  </div>
 );
 export default ArrowSVG;

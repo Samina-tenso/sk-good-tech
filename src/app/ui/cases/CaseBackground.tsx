@@ -15,7 +15,7 @@ const CaseBackground: React.FC<CaseBackgroundProps> = ({
   return (
     <section
       id="case-background"
-      className=" absolute my-[10vh] h-[90vh] max-w-[800px] flex flex-col justify-between text-stone-50 px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
+      className=" absolute my-[10vh] h-[80vh] max-w-[40vw] flex flex-col justify-between text-stone-50 px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
     >
 
       <ClientDetails

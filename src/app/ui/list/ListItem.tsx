@@ -44,7 +44,7 @@ const ListItem = ({
       initial={"hidden"}
       animate={isInView ? "visible" : "hidden"}
       variants={listVariants}
-      className="@container flex flex-col gap-4 text-start items-start md:flex-row justify-between font-family-secondary border-b border-zinc-200 last:border-none py-8"
+      className="@container flex flex-col gap-[4vh] py-[8vh] text-start items-start md:flex-row justify-between font-family-secondary border-b border-zinc-200 last:border-none"
     >
       <motion.h3 className="text-secondary flex-1 leading-none">
         {title}

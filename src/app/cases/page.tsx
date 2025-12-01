@@ -29,19 +29,19 @@ export default async function casesPage() {
   return (
     <section
       id="cases-page"
-      className=" bg-zinc-900  relative px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y ">
-     <div className=" flex flex-col text-stone-50 pb-16 md:pb-24 ">
+      className=" bg-main-dark relative px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y ">
+     <div className=" flex flex-col text-main-light pb-16 mt-[16vh] md:pb-24 ">
        <h1 className=" text-primary font-family-primary mr-auto text-left ">
          All Cases
        </h1>
      </div>
-    
-      <CaseGrid id="cases-grid" cases={cases} bgColor={"bg-zinc-900"} props={""} >
+
+      <CaseGrid id="cases-grid" cases={cases} bgColor={"bg-main-dark"} props={""} >
         {cases.map((c, index) => (
           <CaseCard title={c.title} abstract={c.abstract} image={c.image} key={index}>
             <BaseLink
               key={"case-secondary-button"}
-              color="var(--color-stone-50)"
+              color="var(--color-main-light)"
               linkTarget={`cases/${c.slug}`}
               text="Learn More"
             >

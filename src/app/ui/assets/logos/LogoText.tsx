@@ -6,14 +6,15 @@ const LogoText = () => {
       id="Layer_2"
       data-name="Layer 2"
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 558.5 95.86"
+      viewBox="0 0 560 95"
+      preserveAspectRatio="xMidYMid meet"
       initial={{
         color: "white",
       }}
       whileHover={{
         color: "var(--color-teal)",
       }}
-      className="w-full h-full inline-block "
+      className="w-full h-auto max-w-full"
     >
       <g id="Layer_2-2" data-name="Layer 2" fill="currentColor">
         <path d="M133.88,87.37l5.62-5.26c3.53,4.32,7.7,6.55,13.18,6.55,6.41,0,9.72-3.17,9.72-7.99,0-3.89-2.02-6.12-7.85-7.27l-4.46-.79c-9.72-1.8-14.69-6.34-14.69-14.33,0-8.93,6.91-14.4,17.57-14.4,7.56,0,13.1,2.74,16.99,7.7l-5.69,5.04c-2.59-3.38-6.19-5.54-11.74-5.54s-9.07,2.38-9.07,6.77,2.59,5.98,7.99,7.06l4.46.94c10.01,1.94,14.55,6.41,14.55,14.4,0,9.36-6.7,15.63-18.22,15.63-8.42,0-14.19-3.31-18.36-8.5Z" />

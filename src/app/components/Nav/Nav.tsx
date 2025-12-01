@@ -19,7 +19,7 @@ const Nav = () => {
         id="nav-desktop"
         variants={navBgVariants}
         animate={clear ? "clear" : "colored"}
-        className={` hidden md:flex fixed  justify-between p-4 top-0  z-50 h-[4.4rem] w-full `}
+        className={` hidden md:flex fixed  justify-between  top-0  z-50 h-fit w-full px-section-x-mobile md:px-section-x py-4 font-family-secondary text-base `}
       >
         <motion.div
           variants={navLinkVariants}

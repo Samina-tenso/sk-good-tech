@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useIsActive } from "../../Hooks/usesIsActive";
 const BaseLink = ({
+  id,
   children,
   color,
   onClick,
@@ -9,11 +10,10 @@ const BaseLink = ({
   text,
   linkTarget,
   props,
-
 }: {
+  id?: string;
   children?: React.ReactNode;
   color?: string;
-
   props?: string;
   size?: string;
   onClick?: () => void;
@@ -26,6 +26,7 @@ console.log("isActive in BaseLink:", isActive);
     <motion.a
       href={linkTarget}
       key={linkTarget}
+      id={id}
       onClick={onClick}
       style={{
         backgroundColor: "transparent",
@@ -43,9 +44,9 @@ console.log("isActive in BaseLink:", isActive);
         ease: "easeIn",
         duration: 0.15,
       }}
-      className={`${props}  z-1 inline-flex inline-flex-col gap-4 items-end hover:cursor-pointer `}
+      className={`${props}  z-1 inline-flex inline-flex-col gap-4  items-center font-family-secondary hover:cursor-pointer `}
     >
-      <p> {text}</p>
+      <p className="text-base"> {text}</p>
       {children}
     </motion.a>
   );
