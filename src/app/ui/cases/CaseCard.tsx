@@ -12,7 +12,7 @@ type CaseCardProps = {
   key: number | string;
 };
 
-export const CaseCard = ({ title, abstract, image, children, key }: CaseCardProps) => {
+export const CaseCard = ({ title, abstract, children, key }: CaseCardProps) => {
   return (
     <motion.div
       variants={itemVariant}

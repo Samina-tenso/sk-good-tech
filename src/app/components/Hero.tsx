@@ -7,7 +7,7 @@ import Background from "../ui/assets/Background";
 import { sectionVariant } from "../utils/index";
 import { AnimatePresence, motion } from "framer-motion";
 import { PrimaryButton, SecondaryButton } from "../ui/buttons/index";
-import { ArrowSVG, BackgroundWrapper } from "../ui/assets";
+import { ArrowSVG } from "../ui/assets";
 import { BaseLink } from "../ui/buttons/BaseLink";
 
 const Hero = () => {

@@ -15,7 +15,7 @@ type CaseGridProps = {
   bgColor?: string;
 };
 
-const CaseGrid = ({ bgColor, id, cases, children, props}: CaseGridProps) => {
+const CaseGrid = ({ bgColor, id, children, props}: CaseGridProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
     return (

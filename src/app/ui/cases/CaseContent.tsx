@@ -2,7 +2,7 @@ import React from "react";
 import { CaseContentProps } from "@/app/types";
 import List from "../list/List";
 import ListItem from "../list/ListItem";
-import { BaseLink, SecondaryButton } from "@/app/ui/buttons";
+import {SecondaryButton } from "@/app/ui/buttons";
 import { ArrowSVG } from "../assets";
 
 const CaseContent: React.FC<CaseContentProps> = ({ title, sections }) => {

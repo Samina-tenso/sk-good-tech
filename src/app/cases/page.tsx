@@ -1,8 +1,7 @@
 import { fetchAllCases } from "../data/cases";
-import { CaseCard, CaseGrid, CaseGridHeader } from "../ui/cases";
+import { CaseCard, CaseGrid } from "../ui/cases";
 import { BaseLink } from "../ui/buttons";
 import ArrowSVG from "../ui/assets/Arrow";
-import { Background, BackgroundWrapper } from "../ui/assets/index";
 export default async function casesPage() {
   const cases = await fetchAllCases(); // dont want to refetch on client side memoize data
   console.log("Cases Data:", cases); // Debug log

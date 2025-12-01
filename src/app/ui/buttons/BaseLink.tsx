@@ -1,10 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useIsActive } from "../../Hooks/usesIsActive";
-import path from "path";
 import { useState, useEffect } from "react";
-import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
-import { link } from "fs";
 import { usePathname } from "next/navigation";
 const BaseLink = ({
   id,

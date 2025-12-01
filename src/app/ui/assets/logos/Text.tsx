@@ -2,10 +2,10 @@ import React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 
-type TextProps = {
-  status?: boolean;
-};
-const Text = ({ status }: TextProps) => {
+// type TextProps = {
+//   status?: boolean;
+// };
+const Text = () => {
   return (
     <AnimatePresence>
       <motion.div>

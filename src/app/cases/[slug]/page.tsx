@@ -1,7 +1,6 @@
 import React from "react";
 import { fetchCaseBySlug, getCaseSlugs } from "../../data/cases";
 import { CaseBackground, CaseNotFound, CaseContent } from "../../ui/cases";
-import {Background} from "../../ui/assets/index";
 import {BackgroundWrapper} from "../../ui/assets/index";
 
 type Params = {

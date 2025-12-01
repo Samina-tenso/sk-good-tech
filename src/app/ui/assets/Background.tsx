@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { inView, motion, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 type BackgroundProps = {
   lineColor: string;
   position: string;

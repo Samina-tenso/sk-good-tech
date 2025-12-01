@@ -5,9 +5,6 @@ import buttons from "../../content/buttons.json";
 import { motion } from "framer-motion";
 import useNavScroll from "../../Hooks/navScroll";
 import { navBgVariants, navLinkVariants, NavLinks } from "./index";
-import { usePathname } from "next/navigation";
-import { useIsActive } from "../../Hooks/usesIsActive";
-import path from "path";
 
 const Nav = () => {
   const { clear } = useNavScroll();

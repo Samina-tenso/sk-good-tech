@@ -1,8 +1,6 @@
 import React from "react";
 import {
   CaseBackgroundProps,
-  CaseDetailsProps,
-  ClientDetailsProps,
 } from "@/app/types";
 import CaseDetails from "./CaseDetails";
 import ClientDetails from "./CaseHeader";

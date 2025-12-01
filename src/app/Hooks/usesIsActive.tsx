@@ -10,7 +10,6 @@ export function useIsActive(activeLink: string): boolean {
       if (typeof window === "undefined") return;
 
       const hash = window.location.hash; // e.g. "#section"
-      const hashNoHash = hash.replace(/^#/, ""); // e.g. "section"
 
       // normalize target: split into path and hash parts
       const targetPath = activeLink.split("#")[0] || ""; // e.g. "/about" or "/"

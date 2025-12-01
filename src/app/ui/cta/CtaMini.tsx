@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-const CtaMini = ({}: {}) => {
+const CtaMini = () => {
   return (
     <div className="flex flex-col mb-2 rounded-full gap-1 md:gap-2 md:self-center items-center w-[50px] h-[50px] ">
       <Image
