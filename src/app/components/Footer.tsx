@@ -52,8 +52,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className=" absolute inset-0 -z-10 bg-[radial-gradient(ellipse_300%_60%_at_bottom,_var(--color-main-light),_var(--color-zinc-300),_var(--color-teal)20%,_var(--color-main-dark)60%)] h-full w-full"></div>
-    </footer>
+  <div className="absolute inset-0 -z-10 h-full w-full" style={{ background: "radial-gradient(ellipse at 150% 100%, var(--color-main-light) 0%, var(--color-zinc-300) 35%, var(--color-teal-700) 70%, var(--color-main-dark) 100%)" }}></div>
+  </footer>
   );
 };
 

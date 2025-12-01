@@ -1,23 +1,32 @@
 "use client";
 import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
-
-export function useIsActive(linkTarget:string): boolean {
+export function useIsActive(activeLink: string): boolean {
   const [isActive, setIsActive] = React.useState<boolean>(false);
-  const pathname = usePathname() || "";
+  const pathname = usePathname(); // don't default to "", check truthiness instead
 
   useEffect(() => {
     const checkActive = () => {
       if (typeof window === "undefined") return;
-      const hash = window.location.hash || "";
-      const hashNoHash = hash.replace(/^#/, "");
-      const targetNoHash = linkTarget.replace(/^#/, "");
-      console.log("Current pathname:", pathname, "Link target:", linkTarget, "hash:", hash);
+
+      const hash = window.location.hash; // e.g. "#section"
+      const hashNoHash = hash.replace(/^#/, ""); // e.g. "section"
+
+      // normalize target: split into path and hash parts
+      const targetPath = activeLink.split("#")[0] || ""; // e.g. "/about" or "/"
+      const targetHash = activeLink.split("#")[1] ? `/#${activeLink.split("#")[1]}` : ""; // e.g. "#section"
+
+      console.log("Current pathname:", pathname, "Link target:", activeLink, "hash:", hash);
 
       if (
-        (pathname && pathname.endsWith(linkTarget)) ||
-        (linkTarget.includes(pathname) && pathname !== "/") ||
-        hashNoHash === targetNoHash
+        // match full path (ignoring hash)
+        (pathname && targetPath && pathname.endsWith(targetPath)) ||
+
+        // only check includes when we actually have a meaningful pathname (avoid empty string)
+        (pathname && pathname !== "/" && targetPath && targetPath.includes(pathname)) ||
+
+        // exact hash match (#section)
+        (targetHash && hash === targetHash)
       ) {
         setIsActive(true);
       } else {
@@ -25,16 +34,12 @@ export function useIsActive(linkTarget:string): boolean {
       }
     };
 
-    // ✅ Check on every pathname change
     checkActive();
-
-    // ✅ Also listen for hash changes
     window.addEventListener("hashchange", checkActive);
-
     return () => {
       window.removeEventListener("hashchange", checkActive);
     };
-  }, [ linkTarget, pathname]); // ✅ React to pathname changes
+  }, [activeLink, pathname]);
 
   return isActive;
 }

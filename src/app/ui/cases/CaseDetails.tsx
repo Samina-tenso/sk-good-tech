@@ -9,7 +9,7 @@ const CaseDetails: React.FC<CaseDetailsProps> = ({
   return (
     <section id="case-details" className="text-stone-50  my-2 ">
       <div className=" flex flex-col md:flex-row justify-start items-center">
-        <ul className=" w-full flex flex-col gap-4 md:justify-between md:flex-row ">
+        <ul className=" w-full flex flex-col gap-[4vw] md:justify-between md:flex-row ">
           <li className="flex flex-col gap-2">
             <p>Industry</p>
             <p className="text-ingress">{industry}</p>

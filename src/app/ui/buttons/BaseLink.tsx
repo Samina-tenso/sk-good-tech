@@ -1,6 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useIsActive } from "../../Hooks/usesIsActive";
+import path from "path";
+import { useState, useEffect } from "react";
+import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
+import { link } from "fs";
+import { usePathname } from "next/navigation";
 const BaseLink = ({
   id,
   children,
@@ -20,8 +25,27 @@ const BaseLink = ({
   text: string;
   linkTarget: string;
 }) => {
-  const isActive = useIsActive(linkTarget);
-console.log("isActive in BaseLink:", isActive);
+  
+  const pathname = usePathname();
+  const [hash, setHash] = useState("");
+
+  // Listen to hash changes
+  useEffect(() => {
+    const updateHash = () => setHash(window.location.hash);
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, []);
+
+  const linkUrl = new URL(linkTarget, "http://localhost"); // parses hash safely
+  const hrefPath = linkUrl.pathname;   // "/", "/cases"
+  const hrefHash = linkUrl.hash;       // "#home", "#services", "#about"
+
+  const isActive =
+    pathname === hrefPath &&
+    (hrefHash === "" || hrefHash === hash);
+
+  console.log("pathname:", pathname, "href:", linkTarget, "hash:", hash);
   return (
     <motion.a
       href={linkTarget}
@@ -30,7 +54,7 @@ console.log("isActive in BaseLink:", isActive);
       onClick={onClick}
       style={{
         backgroundColor: "transparent",
-        color: `${isActive ? "var(--color-indigo-500)" :  color}`,
+        color: `${isActive? "var(--color-neutral-300)  " :  color}`,
         fontSize: `var(--text-${size})`,
       }}
       initial="rest"
