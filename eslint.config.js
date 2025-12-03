@@ -2,7 +2,6 @@ import js from "@eslint/js";
 import typescript from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import prettierConfig from "eslint-config-prettier";
-import { eslint as tsEslintConfig } from "eslint-config-standard-with-typescript";
 import pluginNext from "eslint-plugin-next";
 
 export default [
@@ -33,7 +32,6 @@ export default [
     },
     rules: {
       ...typescript.configs.recommended.rules,
-      ...tsEslintConfig.rules,
       ...pluginNext.configs.recommended.rules,
       "@typescript-eslint/no-unused-vars": [
         "error",
