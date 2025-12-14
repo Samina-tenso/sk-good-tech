@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
-//import {ImageWrapper} from "../images/index";
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { itemVariant } from "../../utils/index";
 
@@ -8,17 +9,17 @@ type CaseCardProps = {
   title: string;
   abstract?: string;
   image?: string;
-  children?: React.ReactNode;
-  key: number | string;
+  linkTarget: string;
+  children?: React.ReactNode; 
 };
 
-export const CaseCard = ({ title, abstract, children, key }: CaseCardProps) => {
+export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseCardProps) => {
   return (
     <motion.div
       variants={itemVariant}
       initial="hidden"
       animate="visible"
-      key={key}
+      
       whileHover={{ scale: 1.02 }}
       className="relative group flex flex-col gap-[8vh] w-full h-[24rem] lg:max-w-[20rem] lg:min-h-[32rem] p-8 rounded-sm text-stone-50 hover:cursor-pointer"
     >

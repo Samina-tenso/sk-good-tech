@@ -1,7 +1,5 @@
 import { fetchAllCases } from "../data/cases";
 import { CaseCard, CaseGrid } from "../ui/cases";
-import { BaseLink } from "../ui/buttons";
-import ArrowSVG from "../ui/assets/Arrow";
 export default async function casesPage() {
   const cases = await fetchAllCases(); // dont want to refetch on client side memoize data
   console.log("Cases Data:", cases); // Debug log
@@ -47,18 +45,9 @@ export default async function casesPage() {
             title={c.title}
             abstract={c.abstract}
             image={c.image}
+            linkTarget={`cases/${c.slug}`}
             key={index}
-          >
-            <BaseLink
-              id={`case-${index}-learn-more-button`}
-              key={`case-${index}-button`}
-              color="var(--color-main-light)"
-              linkTarget={`cases/${c.slug}`}
-              text="Learn More"
-            >
-              <ArrowSVG color="currentColor" />
-            </BaseLink>
-          </CaseCard>
+          />
         ))}
       </CaseGrid>
     </section>

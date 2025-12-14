@@ -1,8 +1,8 @@
 {
   "slug": "optimisation-program-box",
   "title": "Optimization Program for the Box Car",
-  "image": "/images/optimisation-program-box-car.png",
-  "abstract": "Optimizing the use of Volvo's Box Car testing machine through data-driven analysis.",
+  "image": "https://images.unsplash.com/photo-1627657252452-6e1a4b87e1c2?auto=format&fit=crop&w=1600&q=80",
+  "abstract": "AI-powered coordination system for managing Volvo's scarce Box Car testing resources through intelligent budgeting and team coordination.",
   "client": {
     "name": "Volvo",
     "description": "Volvo Cars is a Swedish multinational luxury vehicle manufacturer headquartered in Gothenburg, Sweden, that specializes in safety, quality, and sustainable design."
@@ -10,27 +10,61 @@
   "details": {
     "industry": ["Automotive"],
     "year": "2024",
-    "services": ["Machine Learning", "Data Analysis"]
+    "services": ["LLM Applications", "AI Agents", "Resource Management"]
   },
   "url": "/cases/optimisation-program-box",
   "sections": [
     {
-      "title": "Problem",
-      "content": "In Volvo’s vehicle development, Box Car is an advanced testing machine used to run full-scale tests on vehicle systems before they are installed in the car.\n\nDespite its importance, the machine was often used inefficiently and at high cost, since it was also run for minor updates where such extensive testing was not always necessary."
-    },
-    {
-      "title": "Solution",
-      "content": "This is the solution for Case 1.\nIt has multiple lines.",
+      "title": "The Challenge",
+      "content": "Box Car is an advanced, expensive testing machine used for full-scale vehicle system tests at Volvo. These machines run comprehensive validation tests on vehicle systems before final integration.\n\nWith limited availability and high operational costs, Box Car resources were heavily constrained. Engineering teams struggled to coordinate access efficiently, leading to scheduling conflicts, budget uncertainty, and suboptimal resource utilization.",
       "subpoints": [
-        "the system’s importance for vehicle functionality",
-        "history and quality of previous tests",
-        "results from test and build reports",
-        "and the level of integration with other systems."
+        "Scarce and expensive testing resources requiring advance booking",
+        "Multiple engineering teams competing for limited testing slots",
+        "Difficulty estimating testing costs and budgets accurately",
+        "Lack of visibility into resource availability across teams",
+        "Challenge determining when Box Car testing was truly necessary versus alternative testing methods",
+        "Manual coordination processes causing delays and inefficiencies"
       ]
     },
     {
-      "title": "Impact",
-      "content": "With this analysis, engineers can make data-driven decisions about when to use Box Car and when simpler tests are sufficient."
+      "title": "SK Good Tech AB's Contribution",
+      "content": "SK Good Tech AB built an LLM-powered agent using LangChain that serves as an intelligent coordinator for Box Car resource management.\n\nThe agent acts as a central interface between engineering teams and testing resources, automating coordination, providing budget insights, and supporting decision-making.",
+      "subpoints": [
+        "Designed and implemented an LLM agent using LangChain for resource coordination",
+        "Built SQL query tools for the agent to access historical cost and usage data",
+        "Enabled automated budget estimation for testing sessions",
+        "Implemented team-to-team communication and scheduling coordination",
+        "Developed decision support capabilities to assess testing necessity based on change context",
+        "Integrated with existing testing databases and scheduling systems"
+      ]
+    },
+    {
+      "title": "Working with Engineering Teams",
+      "content": "The engagement required close collaboration with multiple engineering teams across Volvo's vehicle development organization.\n\nSK Good Tech AB worked directly with test engineers, system owners, and planning teams to understand coordination pain points, translated resource management needs into an AI-powered solution, and ensured the agent could operate reliably within Volvo's existing workflows.",
+      "subpoints": [
+        "Collaborated with test engineers to understand Box Car booking and usage patterns",
+        "Worked with system owners to identify decision criteria for test necessity",
+        "Engaged planning teams to understand budgeting and forecasting requirements",
+        "Ensured the LLM agent aligned with existing testing protocols and safety standards",
+        "Took ownership of end-to-end solution while adapting to evolving team needs"
+      ]
+    },
+    {
+      "title": "Scale & Impact",
+      "content": "The LLM agent streamlined Box Car resource allocation, reducing scheduling conflicts and enabling data-driven budget forecasting.\n\nEngineering teams gained a single intelligent interface for coordinating expensive testing resources, improving utilization efficiency while maintaining testing quality standards.",
+      "subpoints": [
+        "Centralized coordination across multiple engineering teams",
+        "Reduced scheduling conflicts through intelligent resource allocation",
+        "Enabled accurate budget forecasting using historical data queries",
+        "Improved testing resource utilization without compromising quality",
+        "Provided transparent decision support for when Box Car testing was necessary",
+        "Established a scalable foundation for AI-driven resource management at Volvo"
+      ]
+    },
+    {
+      "title": "Technology Stack",
+      "content": "Built using LangChain for agent orchestration with custom tools for SQL queries to historical testing databases. Integrated with Volvo's existing scheduling and cost tracking systems. Python-based implementation with robust error handling and logging for production reliability.",
+      "subpoints": []
     }
   ]
 }

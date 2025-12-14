@@ -1,8 +1,8 @@
 {
   "slug": "global-search-relevance-enterprise-scale",
-  "title": "Improving Global Search Relevance at Enterprise Scale",
-  "image": "/images/optimisation-program-box-car.png",
-  "abstract": "Strengthening search quality and relevance for a large-scale mapping product through ML models, platform improvements, and robust experimentation.",
+  "title": "Improving Global Search Relevance",
+  "image": "https://images.unsplash.com/photo-1570106413982-7f2897b8d0c5?auto=format&fit=crop&w=1600&q=80",
+  "abstract": "Strengthening search quality and relevance for a large-scale mapping product through ML experimentation.",
   "client": {
     "name": "Global Consumer Technology Company",
     "description": "Enterprise-scale mapping and search platform handling billions of requests per day across multiple regions and languages."

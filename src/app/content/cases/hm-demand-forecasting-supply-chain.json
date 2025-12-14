@@ -1,8 +1,8 @@
 {
   "slug": "hm-demand-forecasting-supply-chain",
-  "title": "Applying AI, ML, and LLMs to Demand Forecasting and Supply Chain at H&M",
-  "image": "/images/optimisation-program-box-car.png",
-  "abstract": "Building reliable data foundations and production-grade ML and LLM-powered workflows to support demand forecasting, procurement, and supply chain decision-making at global scale.",
+  "title": "Demand Forecasting and Supply Chain",
+  "image": "https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&fit=crop&w=1600&q=80",
+  "abstract": "Building reliable production-grade ML to support demand forecasting, procurement, and supply chain decision-making at global scale.",
   "client": {
     "name": "H&M Group",
     "description": "Global fashion and retail company operating across multiple markets with a highly complex global supply chain."
