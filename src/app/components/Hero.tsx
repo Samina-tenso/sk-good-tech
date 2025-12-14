@@ -16,7 +16,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="@container relative overflow-hidden flex flex-col  justify-center relative w-full h-[100vh] z-0 bg-black text-stone-50  bg-center px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
+      className="@container relative overflow-hidden flex flex-col  justify-center relative w-full h-[100vh] z-0 bg-main-dark text-stone-50  bg-center px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
     >
       <AnimatePresence>
         {heroContent.map((item, index) => (
@@ -69,7 +69,7 @@ const Hero = () => {
         lineColor={"#ffffff"}
         position="absolute"
       />
-      <div className="absolute inset-0 w-full h-full  pointer-events-none mask-y-from-50% mask-y-to-90% bg-gradient-to-b from-transparent to-black" />
+      <div className="absolute inset-0 w-full h-full  pointer-events-none mask-radial-[100%_100%] mask-radial-to-150% bg-main-dark" />
     </section>
   );
 };

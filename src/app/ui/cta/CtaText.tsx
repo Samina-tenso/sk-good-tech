@@ -28,15 +28,15 @@ const CtaText = () => {
         initial={"hidden"}
         animate={"visible"}
         variants={sectionVariant}
-        className="flex flex-col leading-none gap-[4vh]  text-center w-full"
+        className="flex flex-col leading-none gap-[4vh]  text-center w-full h-fit max-w-3xl"
       >
-        <p className=" text-ingress font-light font-family-secondary text-neutral-400">
-          Schedule a free consultation with us to explore how we can help you
-          build smarter solutions together.
-        </p>
+       
         <h2 className=" text-primary font-family-primary ">
           Let's discuss solutions for your business needs.
         </h2>
+        <p className=" text-ingress font-light font-family-secondary text-neutral-600">
+          Schedule a free consultation with us today.
+        </p>
       </motion.div>
     </AnimatePresence>
   );

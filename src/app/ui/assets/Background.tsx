@@ -25,22 +25,22 @@ const Background = ({
     >
       <svg
         className="w-full h-full"
-        viewBox="0 0 200 200"
+        viewBox="0 0 100 100"
         preserveAspectRatio="xMidYMid slice"
-        strokeWidth="0.25"
+        strokeWidth="0.15"
         shapeRendering="crispEdges"
       >
         {/* Horizontal lines */}
         {lines.map((_, i) => (
           <motion.path
             key={`h-${i}`}
-            d={`M0 ${i * patternsize} H200 `}
+            d={`M0 ${i * patternsize} H600 `}
             stroke={lineColor}
             initial={{ opacity: 0.1 }}
             animate={
               isInView
                 ? {
-                    opacity: [0.1, 0.15, 0.05, 0.1, 0.05, 0.15],
+                    opacity: [0.5, 0.15, 0.05, 0.1, 0.05, 0.15],
                   }
                 : { opacity: 0.1 }
             }
@@ -57,13 +57,13 @@ const Background = ({
         {lines.map((_, i) => (
           <motion.path
             key={`v-${i}`}
-            d={`M${i * patternsize} 0 V400`}
+            d={`M${i * patternsize} 0 V600`}
             stroke={lineColor}
             initial={{ opacity: 0.1 }}
             animate={
               isInView
                 ? {
-                    opacity: [0.25, 0.2, 0.25, 0.25, 0.2],
+                    opacity: [0.5, 0.2, 0.25, 0.25, 0.2],
                   }
                 : { opacity: 0.1 }
             }
