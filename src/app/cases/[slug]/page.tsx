@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { fetchCaseBySlug, getCaseSlugs } from "../../data/cases";
 import { CaseBackground, CaseNotFound, CaseContent } from "../../ui/cases";
 import { BackgroundWrapper } from "../../ui/assets/index";
@@ -7,7 +8,7 @@ type Params = {
   params: Promise<{ slug: string }>;
 };
 
-export async function CasePage(props: Params) {
+export default async function CasePage(props: Params) {
   const params = await props.params;
   const caseData = await fetchCaseBySlug(params.slug)
     .then((data) => data)
@@ -22,6 +23,18 @@ export async function CasePage(props: Params) {
   return (
     <div id="case-page">
       <main className="relative">
+        {caseData.image ? (
+          <div className="absolute inset-x-0 top-0 h-[100vh] w-full -z-20">
+            <Image
+              src={caseData.image}
+              alt={caseData.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
         <CaseBackground
           clientDetails={caseData.client}
           caseDetails={caseData.details}
@@ -51,7 +64,6 @@ export async function generateMetadata({
     title: caseData ? `${caseData.title} - SK Good Tech` : "Case Not Found",
   };
 }
-export default CasePage;
 // section list array [bullet points
 // if bullets > 1 then map over array and show each bullet point in a list item]
 //else just show the text as a paragraph

@@ -65,7 +65,7 @@ const NavMobile = () => {
                   onClick={() => setIsOpen(false)}
                   textSize="text-secondary"
                   text={"Contact"}
-                  linkTarget="mailto:sathvik@skgood.tech"
+                  linkTarget="mailto:info@skgood.tech"
                   color={"var(--color-main-dark)"}
                 />
               </ul>

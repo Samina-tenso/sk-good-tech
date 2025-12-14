@@ -19,7 +19,7 @@ const PrimaryButton = ({
   return (
     <motion.button
       aria-label={id}
-      onClick={() => (window.location.href = "mailto:sathvik@skgood.tech")}
+      onClick={() => (window.location.href = "mailto:info@skgood.tech")}
       style={{
         backgroundColor: status ? "rgb(0, 0, 0, 0.33)" : bgColor,
         color: status ? "var(--color-stone-50)" : color,
