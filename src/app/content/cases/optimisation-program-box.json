@@ -1,5 +1,5 @@
 {
-  "slug": "optimisation-program-box-car",
+  "slug": "optimisation-program-box",
   "title": "Optimization Program for the Box Car",
   "image": "/images/optimisation-program-box-car.png",
   "abstract": "Optimizing the use of Volvo's Box Car testing machine through data-driven analysis.",
@@ -12,7 +12,7 @@
     "year": "2024",
     "services": ["Machine Learning", "Data Analysis"]
   },
-  "url": "/cases/optimisation-program-box-car",
+  "url": "/cases/optimisation-program-box",
   "sections": [
     {
       "title": "Problem",

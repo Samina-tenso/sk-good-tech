@@ -1,0 +1,61 @@
+{
+  "slug": "global-search-relevance-enterprise-scale",
+  "title": "Improving Global Search Relevance at Enterprise Scale",
+  "image": "/images/optimisation-program-box-car.png",
+  "abstract": "Designing a repeatable relevance program to improve search quality across languages, regions, and content types.",
+  "client": {
+    "name": "Confidential (Global Enterprise)",
+    "description": "A global enterprise with a large internal knowledge base spanning multiple business units, regions, and languages."
+  },
+  "details": {
+    "industry": "Enterprise Software",
+    "year": "2025",
+    "services": ["Information Retrieval", "Search Relevance", "Machine Learning", "Experimentation"]
+  },
+  "url": "/cases/global-search-relevance-enterprise-scale",
+  "sections": [
+    {
+      "title": "Problem",
+      "content": "Employees relied on a single global search experience to find policies, technical documentation, and operational runbooks.\n\nAs the knowledge base grew, relevance degraded unevenly across regions and languages: important results were buried, synonyms and acronyms were not handled consistently, and “zero-result” queries created friction and repeat support requests.",
+      "subpoints": [
+        "Inconsistent ranking quality across languages and regions",
+        "High variance by content type (docs, tickets, wikis, PDFs)",
+        "Limited observability into search success and failure modes",
+        "Taxonomy drift: duplicate, stale, and near-identical content"
+      ]
+    },
+    {
+      "title": "Solution",
+      "content": "We built a relevance optimization program that paired a measurable quality framework with an iterative delivery loop.\n\nThe focus was not just on a one-time tuning effort, but on establishing the tooling, evaluation data, and governance needed to continuously improve search at enterprise scale.",
+      "subpoints": [
+        "Defined success metrics (search success rate, top-k click share, zero-result rate, time-to-first-click)",
+        "Introduced query logging, privacy-safe analytics, and diagnostics dashboards",
+        "Created a curated judgement set for offline evaluation and regression testing",
+        "Implemented query understanding (acronyms, synonyms, language detection, intent classes)",
+        "Adopted a hybrid retrieval strategy (lexical + semantic) with controlled boosting rules",
+        "Planned a learning-to-rank roadmap with guardrails for explainability and rollback"
+      ]
+    },
+    {
+      "title": "Implementation",
+      "content": "The work was delivered in phases: instrument, measure, improve, and operationalize.\n\nWe started by making search behavior observable and establishing baseline performance. From there, we shipped incremental ranking improvements behind feature flags and validated changes using offline evaluation and controlled experiments.",
+      "subpoints": [
+        "Index and schema alignment across sources; consistent fields for title, body, tags, and ownership",
+        "Content normalization pipeline (deduplication signals, freshness, authority, and locale-aware boosts)",
+        "Experimentation plan (A/B tests), rollout strategy, and monitoring for regressions",
+        "Playbooks for adding synonyms/taxonomy updates with review and versioning",
+        "Operational handoff: dashboards, runbooks, and a recurring relevance review cadence"
+      ]
+    },
+    {
+      "title": "Impact",
+      "content": "The program created a repeatable mechanism for improving search quality without relying on ad-hoc tuning.\n\nTeams gained clear visibility into where search failed, a shared definition of relevance, and a safe path to ship improvements across languages and content types.",
+      "subpoints": [
+        "Reduced zero-result and low-engagement queries through targeted query understanding",
+        "Improved consistency of top results across regions with locale-aware ranking signals",
+        "Lowered support burden by increasing self-serve discovery of policies and runbooks",
+        "Established ongoing governance to keep relevance stable as content and org structures change"
+      ]
+    }
+  ]
+}
