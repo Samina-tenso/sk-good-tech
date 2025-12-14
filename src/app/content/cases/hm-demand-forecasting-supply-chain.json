@@ -1,0 +1,68 @@
+{
+  "slug": "hm-demand-forecasting-supply-chain",
+  "title": "Applying AI, ML, and LLMs to Demand Forecasting and Supply Chain at H&M",
+  "image": "/images/optimisation-program-box-car.png",
+  "abstract": "Building reliable data foundations and production-grade ML and LLM-powered workflows to support demand forecasting, procurement, and supply chain decision-making at global scale.",
+  "client": {
+    "name": "H&M Group",
+    "description": "Global fashion and retail company operating across multiple markets with a highly complex global supply chain."
+  },
+  "details": {
+    "industry": "Retail · Demand Forecasting · Supply Chain · Procurement · Machine Learning · LLMs",
+    "year": "2024",
+    "services": ["Machine Learning", "Data Engineering", "LLMs", "Supply Chain Optimization", "Demand Forecasting"]
+  },
+  "url": "/cases/hm-demand-forecasting-supply-chain",
+  "sections": [
+    {
+      "title": "The Challenge",
+      "content": "H&M operates a highly complex global supply chain, where accurate demand forecasting and timely procurement decisions are critical to inventory availability, cost control, reduced waste, and speed-to-market.\n\nThe complexity was amplified by rapidly changing consumer behaviour and the need for fast, reliable decision support.",
+      "subpoints": [
+        "Forecasting demand across multiple regions, seasons, and product categories",
+        "Integrating data from retail, e-commerce, and supply chain systems",
+        "Ensuring data quality and consistency for planning-critical use cases",
+        "Supporting procurement and supply chain teams with actionable, AI-driven insights",
+        "Scaling ML and AI solutions across a large, distributed organisation"
+      ]
+    },
+    {
+      "title": "SK Good Tech AB's Contribution",
+      "content": "SK Good Tech AB worked hands-on to build and improve the AI and ML foundations supporting demand forecasting and supply chain optimisation.\n\nThe focus was on enabling trustworthy AI systems that could be used directly in business-critical planning processes.",
+      "subpoints": [
+        "Designed and implemented scalable data pipelines for retail and supply chain data",
+        "Built and supported machine learning models for demand forecasting",
+        "Enabled AI-driven insights for procurement and supply chain planning",
+        "Supported LLM-based workflows for analysis, exploration, and decision support",
+        "Improved data modelling and feature engineering to support forecasting accuracy",
+        "Collaborated closely with procurement, supply chain, analytics, and engineering teams"
+      ]
+    },
+    {
+      "title": "Working Across Business & Technology",
+      "content": "The engagement required close collaboration across both technical and business domains, including procurement and supply chain stakeholders.\n\nSK Good Tech AB worked directly with procurement and supply chain teams to understand planning pain points, translated business planning needs into ML and AI solutions, and operated effectively within a large, distributed enterprise environment.",
+      "subpoints": [
+        "Worked directly with procurement and supply chain teams to understand planning pain points",
+        "Translated business planning needs into ML and AI solutions",
+        "Operated effectively within a large, distributed enterprise environment",
+        "Took strong ownership while adapting to evolving requirements",
+        "Ensured AI solutions were not only technically sound, but usable and trusted by the business"
+      ]
+    },
+    {
+      "title": "Scale & Impact",
+      "content": "The work established a scalable foundation for AI-driven decision support across H&M's global operations, improving data reliability and enabling business-critical planning processes.",
+      "subpoints": [
+        "Supported global demand forecasting across multiple markets and product categories",
+        "Improved data availability and reliability for procurement and supply chain planning",
+        "Enabled AI-driven decision support for inventory and purchasing decisions",
+        "Reduced friction between data, ML, and business teams",
+        "Established a scalable foundation for future AI and LLM-driven retail use cases"
+      ]
+    },
+    {
+      "title": "Technology Stack",
+      "content": "Built on GCP with BigQuery, Apache Spark, and dbt for data engineering. ML models developed using Python, TensorFlow/PyTorch, and scikit-learn with specialized time-series forecasting. Integrated LLM-based workflows for analytical decision support with robust data quality monitoring.",
+      "subpoints": []
+    }
+  ]
+}

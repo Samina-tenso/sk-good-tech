@@ -2,13 +2,28 @@
   "services": [
     {
       "key": 1,
-      "title": "Data & Machine Learning",
-      "description": "Description for Service 1 The company has quickly established itself as a financially robust player, combining lean operations with impressive profit margins and a growing demand for its expertise."
+      "title": "Data Engineering & Platforms",
+      "description": "We build robust data platforms that power analytics, ML, and business intelligence. From large-scale pipelines and data warehousing to feature engineering and data quality, we turn fragmented data into trustworthy, actionable foundations."
     },
     {
       "key": 2,
-      "title": "Data & Machine Learning",
-      "description": "Description for Service 2 The company has quickly established itself as a financially robust player, combining lean operations with impressive profit margins and a growing demand for its expertise."
+      "title": "Analytics & Business Intelligence",
+      "description": "We design and deliver analytics solutions that drive decision-making. From dashboards and reporting systems to advanced analytics and data visualization, we help organizations unlock insights from their data at scale."
+    },
+    {
+      "key": 3,
+      "title": "Machine Learning & AI",
+      "description": "We design, build, and operate ML systems used by millions of users. From ranking and recommendation models to NLP, forecasting, and LLM-powered workflows, we deliver end-to-end AI solutions with proper evaluation and safe rollouts."
+    },
+    {
+      "key": 4,
+      "title": "Software Engineering & Architecture",
+      "description": "We build scalable, production-grade software systems and applications. From backend services and APIs to full-stack development and system integration, we deliver reliable solutions that meet business requirements."
+    },
+    {
+      "key": 5,
+      "title": "Cloud Infrastructure & DevOps",
+      "description": "We design cloud-native architectures meant to run in production, at scale. From infrastructure automation and CI/CD to monitoring, observability, and reliability engineering, we build cost-aware systems that support modern workloads."
     }
   ]
 }

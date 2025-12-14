@@ -30,9 +30,12 @@ const CtaText = () => {
         variants={sectionVariant}
         className="flex flex-col leading-none gap-[4vh]  text-center w-full h-fit max-w-3xl"
       >
-       
+        <p className=" text-ingress font-light font-family-secondary text-neutral-400">
+          Looking to build robust data platforms, actionable analytics, or
+          scalable software systems? Let's discuss how we can help.
+        </p>
         <h2 className=" text-primary font-family-primary ">
-          Let's discuss solutions for your business needs.
+          Build solutions that work, scale, and deliver measurable value.
         </h2>
         <p className=" text-ingress font-light font-family-secondary text-neutral-600">
           Schedule a free consultation with us today.

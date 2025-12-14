@@ -1,10 +1,13 @@
 {
   "ingress": [
     {
-      "paragraph": "SK Good Tech AB is a young and agile Swedish IT consultancy based in Huddinge, founded in 2022. With a strong focus on cloud and data solutions, the company has quickly established itself as a financially robust player, combining lean operations with impressive profit margins and a growing demand for its expertise."
+      "paragraph": "SK Good Tech AB is a specialist consultancy delivering Data Engineering, Analytics, Machine Learning, and Software Solutions for complex, large-scale organisations."
     },
     {
-      "paragraph": "SK Good Tech AB is a young and agile Swedish IT consultancy based in Huddinge, founded in 2022. With a strong focus on cloud and data solutions, the company has quickly established itself as a financially robust player, combining lean operations with impressive profit margins and a growing demand for its expertise."
+      "paragraph": "We combine deep technical expertise with strong people skills to navigate complex enterprise environments. Our work spans analytics platforms, business intelligence systems, ML-powered applications, and scalable software solutions across global retail, fintech, and telecom organisations."
+    },
+    {
+      "paragraph": "We help companies build robust data foundations, actionable analytics, intelligent automation, and production-grade software systems. From data pipelines and dashboards to ML models and cloud infrastructure—we deliver solutions that work, scale, and drive measurable business value."
     }
   ]
 }

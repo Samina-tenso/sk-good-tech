@@ -2,59 +2,61 @@
   "slug": "global-search-relevance-enterprise-scale",
   "title": "Improving Global Search Relevance at Enterprise Scale",
   "image": "/images/optimisation-program-box-car.png",
-  "abstract": "Designing a repeatable relevance program to improve search quality across languages, regions, and content types.",
+  "abstract": "Strengthening search quality and relevance for a large-scale mapping product through ML models, platform improvements, and robust experimentation.",
   "client": {
-    "name": "Confidential (Consumer Electronics & Devices Company)",
-    "description": "A global enterprise with a large internal knowledge base spanning multiple business units, regions, and languages."
+    "name": "Global Consumer Technology Company",
+    "description": "Enterprise-scale mapping and search platform handling billions of requests per day across multiple regions and languages."
   },
   "details": {
-    "industry": "Enterprise Software",
+    "industry": "Maps · Search · Machine Learning · NLP",
     "year": "2024",
     "services": ["Information Retrieval", "Search Relevance", "Machine Learning", "Experimentation"]
   },
   "url": "/cases/global-search-relevance-enterprise-scale",
   "sections": [
     {
-      "title": "Problem",
-      "content": "Employees relied on a single global search experience to find policies, technical documentation, and operational runbooks.\n\nAs the knowledge base grew, relevance degraded unevenly across regions and languages: important results were buried, synonyms and acronyms were not handled consistently, and “zero-result” queries created friction and repeat support requests.",
+      "title": "The Challenge",
+      "content": "The client faced challenges related to search relevance and quality across multiple regions and languages.\n\nImproving relevance required more than incremental model updates. The existing ML workflows made it difficult to debug model behaviour effectively, evaluate improvements consistently, and safely deploy changes across regions.",
       "subpoints": [
-        "Inconsistent ranking quality across languages and regions",
-        "High variance by content type (docs, tickets, wikis, PDFs)",
-        "Limited observability into search success and failure modes",
-        "Taxonomy drift: duplicate, stale, and near-identical content"
+        "Massive scale of the system handling billions of search requests per day",
+        "Difficulty debugging model behaviour effectively",
+        "Inconsistent evaluation of improvements",
+        "High risk in deploying changes across regions",
+        "Fragmented system knowledge and incomplete documentation",
+        "Ownership spread across multiple teams and time zones"
       ]
     },
     {
-      "title": "Solution",
-      "content": "We built a relevance optimization program that paired a measurable quality framework with an iterative delivery loop.\n\nThe focus was not just on a one-time tuning effort, but on establishing the tooling, evaluation data, and governance needed to continuously improve search at enterprise scale.",
+      "title": "SK Good Tech AB's Contribution",
+      "content": "SK Good Tech AB worked hands-on to improve the end-to-end ML workflow, initially targeting European markets and later expanding to global locales.",
       "subpoints": [
-        "Defined success metrics (search success rate, top-k click share, zero-result rate, time-to-first-click)",
-        "Introduced query logging, privacy-safe analytics, and diagnostics dashboards",
-        "Created a curated judgement set for offline evaluation and regression testing",
-        "Implemented query understanding (acronyms, synonyms, language detection, intent classes)",
-        "Adopted a hybrid retrieval strategy (lexical + semantic) with controlled boosting rules",
-        "Planned a learning-to-rank roadmap with guardrails for explainability and rollback"
+        "Enhanced the model training pipeline to support faster and more reliable iteration",
+        "Improved evaluation and debugging tooling to better understand model performance and failure modes",
+        "Developed and refined NLP models for query understanding",
+        "Improved ranking and recommendation models to increase search relevance",
+        "Enabled robust A/B testing and experimentation to validate changes before deployment",
+        "Supported multilingual and region-specific search behaviour"
       ]
     },
     {
-      "title": "Implementation",
-      "content": "The work was delivered in phases: instrument, measure, improve, and operationalize.\n\nWe started by making search behavior observable and establishing baseline performance. From there, we shipped incremental ranking improvements behind feature flags and validated changes using offline evaluation and controlled experiments.",
+      "title": "Working Within a Large Enterprise",
+      "content": "The engagement took place inside a large, distributed organisation where system knowledge was fragmented, documentation incomplete, and ownership spread across teams and time zones.\n\nSK Good Tech AB navigated organisational complexity to identify system ownership and technical dependencies, using strong communication and stakeholder management skills to maintain delivery momentum.",
       "subpoints": [
-        "Index and schema alignment across sources; consistent fields for title, body, tags, and ownership",
-        "Content normalization pipeline (deduplication signals, freshness, authority, and locale-aware boosts)",
-        "Experimentation plan (A/B tests), rollout strategy, and monitoring for regressions",
-        "Playbooks for adding synonyms/taxonomy updates with review and versioning",
-        "Operational handoff: dashboards, runbooks, and a recurring relevance review cadence"
+        "Collaborated effectively with teams across Europe and North America",
+        "Navigated complex enterprise environment to unblock progress",
+        "Maintained consistent progress despite organisational challenges",
+        "Identified system ownership and technical dependencies across distributed teams"
       ]
     },
     {
-      "title": "Impact",
-      "content": "The program created a repeatable mechanism for improving search quality without relying on ad-hoc tuning.\n\nTeams gained clear visibility into where search failed, a shared definition of relevance, and a safe path to ship improvements across languages and content types.",
+      "title": "Scale & Impact",
+      "content": "Improvements were rolled out across major global markets, achieving sustained search quality improvements validated through controlled experiments within systems handling billions of requests per day.",
       "subpoints": [
-        "Reduced zero-result and low-engagement queries through targeted query understanding",
-        "Improved consistency of top results across regions with locale-aware ranking signals",
-        "Lowered support burden by increasing self-serve discovery of policies and runbooks",
-        "Established ongoing governance to keep relevance stable as content and org structures change"
+        "Improvements rolled out across 8 major global markets",
+        "Achieved ~2% sustained improvement in search quality over time",
+        "Impacted millions of users worldwide",
+        "All changes validated through controlled experiments",
+        "Deployed within systems handling billions of requests per day"
       ]
     }
   ]
