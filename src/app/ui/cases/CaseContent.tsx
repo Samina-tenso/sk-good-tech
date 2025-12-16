@@ -25,7 +25,7 @@ const CaseContent: React.FC<CaseContentProps> = ({ title, sections }) => {
           </SecondaryButton>
         </div>
         <div className="flex-1 justify-center md:flex-2 md:justify-start ">
-          <h2 className=" text-primary font-family-primary font-medium leading-none ">
+          <h2 className=" text-secondary font-family-primary font-medium leading-none ">
             {title}
           </h2>
         </div>

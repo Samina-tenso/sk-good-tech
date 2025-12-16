@@ -7,29 +7,22 @@ const CaseDetails: React.FC<CaseDetailsProps> = ({
   services,
 }) => {
   return (
-    <section id="case-details" className="text-stone-50  my-2 ">
+    <section id="case-details" className=" flex flex-col h-full text-stone-50 w-full items-start">
       <div className=" flex flex-col md:flex-row justify-start items-center">
-        <ul className=" w-full flex flex-col gap-[4vw] md:justify-between md:flex-row ">
-          <li className="flex flex-col gap-[4vh]">
-            <p>Industry</p>
-            <p className="text-ingress">{industry}</p>
-            <ul className="flex flex-row flex-wrap gap-[4vh]">
-              {industry.map((item) => (
-                <li key={item} className="text-ingress">
-                  {item}
-                </li>
-              ))}
-            </ul>
+        <ul className=" w-full flex flex-col gap-[6vw] md:justify-between md:flex-row ">
+          <li className="flex flex-col gap-[1vh]">
+            <p className="text-detail font-bold tracking-wider">Industry</p>
+            <p className="text-base">{industry}</p>
           </li>
-          <li className="flex flex-col gap-[4vh]">
-            <p>Year</p>
-            <p className="text-ingress">{year}</p>
+          <li className="flex flex-col gap-[1vh]">
+            <p className="text-detail font-bold tracking-wider">Year</p>
+            <p className="text-base">{year}</p>
           </li>
-          <li className="flex flex-col gap-[4vh]">
-            <p>Services</p>
-            <ul className="flex flex-row ">
+          <li className="flex flex-col gap-[1vh]">
+            <p className="text-detail font-bold tracking-wider">Services</p>
+            <ul className="flex flex-col flex-wrap gap-[2vh]">
               {services.map((service) => (
-                <li key={service} className="text-ingress ">
+                <li key={service} className="text-base ">
                   {service}
                 </li>
               ))}

@@ -4,16 +4,15 @@
   --font-family-secondary: "Inter", sans-serif;
   --font-light: 200;
   --font-family-primary: "IBM Plex Sans", sans-serif;
-  --text-primary: clamp(2.5rem, 6vw, 3.5rem);
   --leading-primary: 1.1;
   --text-primary: clamp(4rem, 4.5vw, 4rem);
-  --text-secondary: clamp(3rem, 4.5vw, 4rem);
-  --text-tertiary: clamp(2.25rem, 3.5vw, 3rem);
+  --text-secondary: clamp(4rem, 4vw, 3.5rem);
+  --text-tertiary: clamp(2.5rem, 3.5vw, 2rem);
   --text-large: clamp(1.875rem, 3vw, 2.5rem);
   --text-ingress: clamp(1.5rem, 2.5vw, 2rem);
   --text-base: clamp(1rem, 1vw, 1rem);
   --text-small: clamp(1rem, 1.25vw, 1.25rem);
-  --text-detail: clamp(0.875rem, 1vw, 1rem);
+  --text-detail: clamp(0.775rem, 1vw, 0.5rem);
 
   --color-main-light: oklch(98.5% 0.001 106.423);
   --color-zinc-300: oklch(87.2% 0.01 258.338);
@@ -27,7 +26,7 @@
   --padding-section-x: 6rem;
   --padding-section-y: 6rem;
   --padding-section-x-mobile: 1rem;
-  --padding-section-y-mobile: 2rem;
+  --padding-section-y-mobile: 4rem;
   --margin-section-y: 4rem;
   --margin-section-y-mobile: 2.5rem;
   --margin-hero-title: 2rem;

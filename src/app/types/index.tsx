@@ -4,7 +4,7 @@ interface ClientDetailsProps {
 }
 
 interface CaseDetailsProps {
-  industry: Array<string>;
+  industry: string;
   year: string;
   services: Array<string>;
 }

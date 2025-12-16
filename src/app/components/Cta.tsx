@@ -7,7 +7,7 @@ const Cta = () => {
   return (
     <section
       id="cta"
-      className="relative h-fit w-full flex items-center justify-center flex-col gap-[8vh] bg-gradient-to-t from-main-light from-70% to-teal-dark to-100% px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
+      className="relative h-fit w-full flex items-center justify-center flex-col gap-[8vh]   px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
     >
       <CtaWrapper>
         <CtaText />

@@ -1,4 +1,4 @@
-import { LogoText } from "@/app/ui/assets/logos";
+import { LogoText, MarkSVG, TextSVG } from "@/app/ui/assets/logos";
 import React from "react";
 import { PrimaryButton, BaseLink, MarkButton } from "../../ui/buttons";
 import buttons from "../../content/buttons.json";
@@ -16,22 +16,24 @@ const Nav = () => {
         id="nav-desktop"
         variants={navBgVariants}
         animate={clear ? "clear" : "colored"}
-        className={` hidden md:flex fixed  justify-between  top-0  z-50 h-fit w-full px-section-x-mobile md:px-section-x py-4 font-family-secondary text-base `}
+        className={` hidden md:flex fixed  justify-between items-center text-detail top-0  z-50 h-fit w-full p-4 font-family-secondary  `}
       >
         <motion.div
           variants={navLinkVariants}
           animate={clear ? "clear" : "colored"}
           id="text-logo"
-          className=" flex items-center"
+
         >
           <MarkButton
             name="logo-button press to go to top"
             props=""
             id="mark-desktop"
             linkTarget="/"
-            width={185}
+
+
           >
-            <LogoText />
+          <MarkSVG />
+       <TextSVG />
           </MarkButton>
         </motion.div>
 
@@ -40,7 +42,7 @@ const Nav = () => {
         <motion.ul
           variants={navLinkVariants}
           animate={clear ? "clear" : "colored"}
-          className="flex z-0 justify-center items-center gap-8 font-family-secondary text-base"
+          className="flex z-0 justify-center items-center gap-8 font-family-secondary"
         >
           {NavLinks.map((link) => (
             <li key={link.key}>
@@ -49,6 +51,7 @@ const Nav = () => {
                 text={link.name}
                 linkTarget={link.href}
                 props="px-4"
+                textSize="text-detail"
               />
             </li>
           ))}

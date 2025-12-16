@@ -15,23 +15,30 @@ type CaseCardProps = {
 
 export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseCardProps) => {
   return (
-    <motion.div
-      variants={itemVariant}
-      initial="hidden"
-      animate="visible"
-      
-      whileHover={{ scale: 1.02 }}
-      className="relative group flex flex-col gap-[8vh] w-full h-[24rem] lg:max-w-[20rem] lg:min-h-[32rem] p-8 rounded-sm text-stone-50 hover:cursor-pointer"
-    >
-      <div className="absolute inset-0 rounded-sm z-0 bg-gradient-to-b from-zinc-200 via-teal-700 via-40% to-zinc-800 to-70% filter transition-[filter] duration-200 group-hover:brightness-120" />
-      <div className="flex flex-col justify-between h-full gap-[4vh] z-10">
-        <h3 className="text-ingress font-family-primary leading-[1.2]">
-          {title}
-        </h3>
-        <p className="text-base font-family-secondary">{abstract}</p>
-      </div>
+    <Link href={linkTarget} className="block">
+      <motion.div
+        variants={itemVariant}
+        initial="hidden"
+        animate="visible"
+        className="relative group h-[500px] w-[400px]  rounded-sm flex flex-col p-4 gap-8 relative overflow-hidden hover:cursor-pointer text-main-light "
+      >
+        {image ? (
+          <Image
+            src={image}
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="absolute inset-0 z-0 object-cover transition-transform duration-700 md:group-hover:scale-110 "
+          />
+        ) : null}
+        <div className="absolute inset-0 rounded-sm z-10 bg-zinc-800/60 " />
+        <h3 className="z-20 text-secondary font-family-primary leading-[1.2] break-words">
+            {title}
+          </h3>
+          <p className="z-20 mt-auto text-base font-family-secondary break-words">{abstract}</p>
 
       {children}
-    </motion.div>
+      </motion.div>
+    </Link>
   );
 };

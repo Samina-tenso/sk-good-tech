@@ -1,10 +1,9 @@
 import React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import { iconVariants } from "../../../utils/globalAnimations";
 
-// type TextProps = {
-//   status?: boolean;
-// };
+
 const Text = () => {
   return (
     <AnimatePresence>
@@ -27,14 +26,15 @@ const TextWhite = () => {
   );
 };
 
-const TextSVG = ({ color }: { color: string }) => (
+const TextSVG = () => (
   <motion.svg
     id="text_svg"
     data-name="Text SVG"
     xmlns="http://www.w3.org/2000/svg"
+    className={"w-[100px] h-[24px] inline-block "}
     viewBox="0 0 430 55"
-    initial={{ color: color }}
-    whileHover={{ color: "var(--color-teal)" }}
+    variants={iconVariants}
+
   >
     <path
       fill="currentColor"

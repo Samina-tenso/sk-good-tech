@@ -12,7 +12,7 @@ const Cases = ({ cases }: CasesProps) => {
   return (
     <section
       id="cases-section"
-      className=" bg-main-dark w-full px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y"
+      className=" bg-main-dark w-full px-section-x-mobile md:px-section-x pb-24 pt-section-y-mobile md:py-section-y"
     >
       <CaseGridHeader>
         <h2 className="text-primary font-family-primary mr-auto text-left text-stone-50">

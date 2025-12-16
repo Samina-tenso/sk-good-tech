@@ -40,7 +40,7 @@ export default async function CasePage(props: Params) {
           caseDetails={caseData.details}
         />
         <BackgroundWrapper id="case-background-overlay " bgColor="transparent">
-          <div className=" inset-0 w-full h-[100vh]  pointer-events-none bg-linear-to-b from-main-dark from-10% via-teal-700 via-40% to-main-light to-100%" />
+          <div className=" inset-0 w-full h-[100vh]  pointer-events-none bg-linear-to-b from-black from-0% via-teal-700 via-50% to-main-light to-100%" />
         </BackgroundWrapper>
         <CaseContent {...caseData} />
       </main>

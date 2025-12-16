@@ -25,7 +25,8 @@ const CaseGrid = ({ bgColor, id, children, props }: CaseGridProps) => {
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
       id={id}
-      className={`${props} ${bgColor} flex flex-col md:flex-row w-full h-fit flex-wrap gap-6 `}
+
+      className={`${props} ${bgColor} flex flex-wrap justify-center items-center gap-8 md:gap-12 w-full `}
     >
       {children}
     </motion.div>

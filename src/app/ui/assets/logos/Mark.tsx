@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { iconVariants } from "../../../utils/globalAnimations";
 const Mark = () => {
   return (
     <div>
@@ -41,22 +42,14 @@ const MarkWhite = () => {
     </div>
   );
 };
-const MarkSVG = ({ color }: { color: string }) => {
+const MarkSVG = () => {
   return (
     <motion.svg
       id="marksvg"
       data-name="Layer 1"
       xmlns="http://www.w3.org/2000/svg"
-      initial={{
-        color: color ? color : "var(--color-stone-50)",
-      }}
-      whileTap={{
-        color: "var(--color-teal-dark)",
-      }}
-      whileHover={{
-        color: "var(--color-teal)",
-      }}
-      className="w-full h-full inline-block"
+      variants={iconVariants}
+      className={"w-24px h-full inline-block "}
       viewBox="0 0 380 380" // ✅ Double the viewBox for higher resolution
       style={{
         shapeRendering: "geometricPrecision",

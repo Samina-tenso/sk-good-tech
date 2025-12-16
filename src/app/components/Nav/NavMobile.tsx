@@ -16,7 +16,7 @@ const NavMobile = () => {
       variants={navBgVariants}
       id="nav-mobile "
       animate={clear ? "clear" : "colored"}
-      className="block  md:hidden p-8 fixed top-0 z-20 w-full text-secondary font-family-secondary"
+      className="block  md:hidden fixed p-4 top-0 z-20 w-full text-secondary font-family-secondary"
     >
       <motion.main
         id="nav-mobile-main"
@@ -30,9 +30,8 @@ const NavMobile = () => {
             name="logo-button press to go to top"
             id="mark-mobile"
             linkTarget="/"
-            width={30}
           >
-            <MarkSVG color="var(--color-main-light)" />
+            <MarkSVG />
           </MarkButton>
         </motion.div>
 

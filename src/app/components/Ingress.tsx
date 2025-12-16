@@ -20,17 +20,16 @@ const Ingress = () => {
         initial={"hidden"}
         animate={isInView ? "visible" : "hidden"}
         variants={sectionVariant}
-        className="h-fit flex  flex-col md:flex-row md:justify-between font-family-secondary px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
+        className="h-fit flex flex-col md:flex-row md:justify-between font-family-secondary  my-section-y-mobile px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
       >
-        <h2 className="text-secondary font-family-primary flex-1  my-[4vh] md:my-none hleading-none">
-          About
-        </h2>
-        <div className="flex-2 flex flex-col gap-[8vh] ">
+        <div className=" flex-1 "/>
+
+        <div className="flex-2 flex flex-col gap-[4vh] ">
           {" "}
           {paragraphList.map((p, index) => (
             <motion.p
               key={index}
-              className=" text-ingress font-family-secondary "
+              className=" text-base font-family-secondary first:font-bold first:text-ingress"
             >
               {p.paragraph}
             </motion.p>

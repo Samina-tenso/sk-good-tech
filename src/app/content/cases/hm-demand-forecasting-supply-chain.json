@@ -8,8 +8,8 @@
     "description": "Global fashion and retail company operating across multiple markets with a highly complex global supply chain."
   },
   "details": {
-    "industry": ["Retail", "Demand Forecasting", "Supply Chain", "Procurement", "Machine Learning", "LLMs"],
-    "year": "2024",
+    "industry": "Retail & Fashion",
+    "year": "2025",
     "services": ["Machine Learning", "Data Engineering", "LLMs", "Supply Chain Optimization", "Demand Forecasting"]
   },
   "url": "/cases/hm-demand-forecasting-supply-chain",

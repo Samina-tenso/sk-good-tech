@@ -41,7 +41,7 @@ const BaseLink = ({
   const isActive =
     pathname === hrefPath && (hrefHash === "" || hrefHash === hash);
 
-  console.log("pathname:", pathname, "href:", linkTarget, "hash:", hash);
+
   return (
     <motion.a
       href={linkTarget}
@@ -66,7 +66,7 @@ const BaseLink = ({
         ease: "easeIn",
         duration: 0.15,
       }}
-      className={`${props}  z-1 inline-flex inline-flex-col gap-4  items-center font-family-secondary hover:cursor-pointer `}
+      className={`${props}  z-20 inline-flex inline-flex-col gap-4  items-center font-family-secondary hover:cursor-pointer `}
     >
       <p className={`${textSize ? textSize : "text-base"}`}> {text}</p>
       {children}
