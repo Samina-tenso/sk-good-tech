@@ -28,7 +28,7 @@ export default async function Home() {
   return (
     <div className="font-sans min-h-screen bg-stone-50 z-0 ">
       <ScrollToHash />
-      <main className="pb-section-y-mobile md:pb-section-y">
+      <main className="">
         <Hero />
         <Ingress />
         <Services />

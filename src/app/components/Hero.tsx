@@ -16,7 +16,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="@container relative overflow-hidden flex flex-col  justify-center relative w-full h-[100vh] z-0 bg-main-dark text-stone-50  bg-center px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
+      className="@container relative overflow-hidden flex flex-col  justify-center relative w-full h-full z-0 bg-main-dark text-stone-50  bg-center px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
     >
       <AnimatePresence>
         {heroContent.map((item, index) => (
@@ -25,12 +25,12 @@ const Hero = () => {
             initial={"hidden"}
             animate={"visible"}
             variants={sectionVariant}
-            className="@container relative z-10 flex flex-col text-center items-center mt-[6.3rem] gap-8 md:gap-8"
+            className="@container relative z-10 flex flex-col text-center items-center gap-8"
           >
             <div className="text-primary md:max-w-[80cqw] font-family-primary">
               <h1>{item.title}</h1>
             </div>
-            <div className="md:max-w-[45cqw] font-family-secondary text-ingress font-light text-neutral-300">
+            <div className=" md:max-w-[80cqw] font-family-secondary text-ingress font-light text-neutral-300">
               <p>{item.subtitle}</p>
             </div>
 
@@ -69,7 +69,7 @@ const Hero = () => {
         lineColor={"#ffffff"}
         position="absolute"
       />
-      <div className="absolute inset-0 w-full h-full  pointer-events-none mask-radial-[100%_100%] mask-radial-to-150% bg-main-dark" />
+      <div className="absolute inset-0 w-full h-full  pointer-events-none mask-radial-[100%_100%] mask-radial-to-100% bg-main-dark" />
     </section>
   );
 };
