@@ -1,19 +1,18 @@
 "use client";
 
-import React from "react";
+import React, {useRef} from "react";
 import hero from "../content/hero.json";
 import buttons from "../content/buttons.json";
-import Background from "../ui/assets/Background";
 import { sectionVariant } from "../utils/index";
 import { AnimatePresence, motion } from "framer-motion";
 import { PrimaryButton, SecondaryButton } from "../ui/buttons/index";
-import { ArrowSVG } from "../ui/assets";
-import { BaseLink } from "../ui/buttons/BaseLink";
+
 import  BackgroundGrid  from "../ui/assets/BackgroundGrid";
 
 const Hero = () => {
   const buttonText = buttons.buttons;
   const heroContent = hero.hero;
+ 
   return (
     <section
       id="hero"
@@ -54,7 +53,7 @@ const Hero = () => {
         </motion.div>
       ))}
       </AnimatePresence>
-      <BackgroundGrid />
+      <BackgroundGrid/>
       {/* <Background
       patternsize={10}
       patternId="hero-bg-tile"

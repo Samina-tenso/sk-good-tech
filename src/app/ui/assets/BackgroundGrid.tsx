@@ -28,7 +28,7 @@ const GridBlock = ({shouldAnimate}: {shouldAnimate: boolean}) => {
     animate={shouldAnimate? { backgroundColor: shuffledColors } : {} }
       transition={{
         duration,
-        repeat: Infinity,
+        repeat: shouldAnimate ? Infinity : 0,
         repeatType: "mirror",
         ease: "easeInOut",
         delay,
@@ -38,31 +38,37 @@ const GridBlock = ({shouldAnimate}: {shouldAnimate: boolean}) => {
   );
 };
 
-export default function BackgroundGrid() {
+export default function BackgroundGrid({
+
+}: {
+ 
+}) {
     const [numSquares, setNumSquares] = useState(0);
-    const heroRef = useRef(null);
-  const isInView = useInView(heroRef, { once: false, margin: "-50px" });
-  console.log(isInView);
+    const gridRef = useRef<HTMLDivElement>(null); // ✅ Internal ref for the grid itself
+
+    const isInView = useInView(gridRef, { once: false, margin: "-30px" });
     const updateSquares = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const columns = Math.ceil(width / (squareSize + margin + margin));
-      const rows = Math.ceil(height / (squareSize + margin + margin));
-      setNumSquares(columns * rows);
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const columns = Math.ceil(width / (squareSize + margin + margin));
+        const rows = Math.ceil(height / (squareSize + margin + margin));
+        setNumSquares(columns * rows);
     };
-  
+
     useEffect(() => {
-      updateSquares();
-      window.addEventListener("resize", updateSquares);
-      return () => window.removeEventListener("resize", updateSquares);
-    
+        updateSquares();
+        window.addEventListener("resize", updateSquares);
+        return () => window.removeEventListener("resize", updateSquares);
     }, []);
-  
-  return (
-    <div ref={heroRef} className="flex flex-wrap w-full h-full absolute top-0 left-0 justify-center items-center pointer-events-none opacity-10">
-      {Array.from({ length: numSquares }).map((_, i) => (
-        <GridBlock key={i} shouldAnimate={isInView} />
-      ))}
-    </div>
-  );
+
+    return (
+        <div
+        ref={gridRef}
+            className="flex flex-wrap w-full h-full absolute top-0 left-0 justify-center items-center pointer-events-none opacity-10"
+        >
+            {Array.from({ length: numSquares }).map((_, i) => (
+                <GridBlock key={i} shouldAnimate={isInView} />
+            ))}
+        </div>
+    );
 }
