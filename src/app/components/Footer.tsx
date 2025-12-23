@@ -8,7 +8,7 @@ import { NavLinks } from "./Nav";
 
 const Footer = () => {
   return (
-    <footer className="relative h-fit bg-gradient-to-b from-main-dark to-zinc-800 text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y overflow-hidden">
+    <footer className="relative bottom-0 h-fit bg-gradient-to-b from-main-dark to-zinc-800 text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y overflow-hidden">
       {/* Content */}
 
       <div className="@container z-1 flex flex-col gap-8 mt-8 md:flex-row items-start md:justify-between min-gap-2 text-base  ">

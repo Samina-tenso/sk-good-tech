@@ -21,29 +21,32 @@ export default async function CasePage(props: Params) {
   }
 
   return (
-    <div id="case-page">
-      <main className="relative">
+    <div id="case-page" className="relative w-full min-h-[100vh]  ">
+      <div className="fixed inset-0 -z-20 h-[100vh] top-0 w-full">
         {caseData.image ? (
-          <div className="absolute inset-x-0 top-0 h-[100vh] w-full -z-20">
-            <Image
-              src={caseData.image}
-              alt={caseData.title}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-          </div>
-        ) : null}
+          <Image
+            src={caseData.image}
+            alt={caseData.title}
+            fill
+            priority
+            sizes="w-full h-full"
+            className="object-cover"
+          />
+        ) : (
+          <BackgroundWrapper id="case-background-overlay " bgColor="transparent">
+            <div className=" inset-0 w-full h-full  pointer-events-none bg-linear-to-b from-black from-0% via-teal-700 via-50% to-main-light to-100%" />
+          </BackgroundWrapper>
+        )}
+      </div>
+     
+<div className=" h-fit relative z-10 ">
         <CaseBackground
           clientDetails={caseData.client}
           caseDetails={caseData.details}
         />
-        <BackgroundWrapper id="case-background-overlay " bgColor="transparent">
-          <div className=" inset-0 w-full h-[100vh]  pointer-events-none bg-linear-to-b from-black from-0% via-teal-700 via-50% to-main-light to-100%" />
-        </BackgroundWrapper>
         <CaseContent {...caseData} />
-      </main>
+      </div>
+    
     </div>
   );
 }

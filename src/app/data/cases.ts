@@ -38,7 +38,7 @@ export async function fetchCaseBySlug(
       `${slug}.json`
     );
     const fileContent = fs.readFileSync(filePath, "utf8");
-    console.log("File Content for slug", slug, ":", fileContent); // Debug log
+
     const rawData = JSON.parse(fileContent);
     const data = rawData;
     return data as CaseDataProps;

@@ -31,7 +31,7 @@ const CtaText = () => {
         className="flex flex-col leading-none gap-[4vh]  text-center w-full h-fit max-w-3xl"
       >
         <h2 className=" text-primary font-family-primary ">
-          Build solutions that work, scale, and deliver measurable value.
+          Build solutions that work, scale, and deliver measurable value
         </h2>
         <p className=" text-base font-light font-family-secondary text-neutral-500 leading-[1.15] ">
           Looking to build robust data platforms, actionable analytics, or

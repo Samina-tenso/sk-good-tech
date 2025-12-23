@@ -4,7 +4,7 @@ import { BaseLink, SecondaryButton } from "../ui/buttons";
 import { CaseCard, CaseGrid } from "../ui/cases";
 export default async function casesPage() {
   const cases = await fetchAllCases(); // dont want to refetch on client side memoize data
-  console.log("Cases Data:", cases); // Debug log
+
 
   if (!cases || cases.length === 0) {
     return <p>No cases found.</p>;
