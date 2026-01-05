@@ -54,12 +54,6 @@ const Hero = () => {
       ))}
       </AnimatePresence>
       <BackgroundGrid/>
-      {/* <Background
-      patternsize={10}
-      patternId="hero-bg-tile"
-      lineColor={"#ffffff"}
-      position="absolute"
-      /> */}
       <div
       className="absolute inset-0 w-full h-full pointer-events-none"
       style={{

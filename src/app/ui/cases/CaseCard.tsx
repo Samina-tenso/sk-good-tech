@@ -20,7 +20,7 @@ export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseC
         variants={itemVariant}
         initial="hidden"
         animate="visible"
-        className="relative group h-[500px] w-[400px]  rounded-sm flex flex-col p-4 gap-8 relative overflow-hidden hover:cursor-pointer text-main-light "
+        className="relative group max-w-[420px] w-[100%] h-[500px] rounded-sm flex flex-col p-[clamp(1rem,2vw,1rem)]  gap-8 relative overflow-hidden hover:cursor-pointer text-main-light "
       >
         {image ? (
           <Image
@@ -28,7 +28,7 @@ export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseC
             alt={title}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="absolute inset-0 z-0 object-cover transition-transform duration-700 md:group-hover:scale-110 "
+            className="absolute inset-0 z-0 object-cover  aspect-ratio-card transition-transform duration-700 md:group-hover:scale-110 "
           />
         ) : null}
         <div className="absolute inset-0 rounded-sm z-10 bg-zinc-800/60 " />
