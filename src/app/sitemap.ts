@@ -1,4 +1,4 @@
-gitimport { MetadataRoute } from "next";
+import { MetadataRoute } from "next";
 import { fetchAllCases } from "./data/cases";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
