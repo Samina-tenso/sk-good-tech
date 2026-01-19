@@ -29,7 +29,7 @@ const Ingress = () => {
           {paragraphList.map((p, index) => (
             <motion.p
               key={index}
-              className=" text-base font-family-secondary first:font-bold first:text-ingress"
+              className=" text-base font-family-secondary text-neutral-500 first:text-main-dark first:text-ingress"
             >
               {p.paragraph}
             </motion.p>

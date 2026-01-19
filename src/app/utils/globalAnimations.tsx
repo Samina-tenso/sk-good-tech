@@ -31,4 +31,23 @@ const iconVariants = {
     color: "var(--color-teal)",
   },
 };
-export { sectionVariant, itemVariant, iconVariants };
+
+const cardArrowVariant = {
+  initial: {
+    color: "var(--color-stone-50)",
+    x: 0,
+    y: 0,
+  },
+  hover: {
+    color: "var(--color-teal)",
+    x: 3,
+    y: -3,
+  },
+  tap: {
+    color: "var(--color-teal-dark)",
+    x: 1,
+    y: -1,
+  },
+};
+
+export { sectionVariant, itemVariant, iconVariants, cardArrowVariant,  };

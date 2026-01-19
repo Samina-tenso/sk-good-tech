@@ -6,6 +6,7 @@ import CaseNotFound from "./CaseNotFound";
 import { CaseCard } from "./CaseCard";
 import CaseGrid from "./CaseGrid";
 import CaseGridHeader from "./CaseGridHeader";
+import { CaseLink } from "./CaseLink";
 
 export {
   CaseHeader,
@@ -16,6 +17,7 @@ export {
   CaseCard,
   CaseGrid,
   CaseGridHeader,
+  CaseLink
 };
 
 // Barrel file to re-export all case-related components

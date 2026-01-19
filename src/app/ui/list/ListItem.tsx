@@ -49,7 +49,7 @@ const ListItem = ({
       <motion.h3 className="text-tertiary flex-1 leading-none">
         {title}
       </motion.h3>
-      <div className="md:flex-2 text-base font-light flex flex-col">
+      <div className="md:flex-2 flex flex-col text-base font-light text-neutral-500 ">
         <div className="">{breakToParagraphs(description)}</div>
         {subpoints && subpoints.length > 0 && (
           <div className="mt-4">{renderSubPoints(subpoints)}</div>

@@ -20,6 +20,8 @@ export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseC
         variants={itemVariant}
         initial="hidden"
         animate="visible"
+        whileHover="hover"
+        whileTap="tap"
         className="relative group max-w-[420px] w-[100%] h-[500px] rounded-sm flex flex-col p-[clamp(1rem,2vw,1rem)]  gap-8 relative overflow-hidden hover:cursor-pointer text-main-light "
       >
         {image ? (

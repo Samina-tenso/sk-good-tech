@@ -1,7 +1,7 @@
 import { fetchAllCases } from "../data/cases";
 import { ArrowSVG } from "../ui/assets";
 import { BaseLink, SecondaryButton } from "../ui/buttons";
-import { CaseCard, CaseGrid } from "../ui/cases";
+import { CaseCard, CaseGrid, CaseLink } from "../ui/cases";
 export default async function casesPage() {
   const cases = await fetchAllCases(); // dont want to refetch on client side memoize data
 
@@ -50,9 +50,8 @@ export default async function casesPage() {
             linkTarget={`cases/${c.slug}`}
             key={index}
           >
-            <BaseLink id={`view-case-${c.slug}`} linkTarget={`cases/${c.slug}`} color="var(--color-main-light)" text="View Case">
-              <ArrowSVG color="currentColor" />
-            </BaseLink>
+           <CaseLink id={`view-case-${c.slug}`}  color="var(--color-main-light)" text="View Case">
+           </CaseLink>
           </CaseCard>
         ))}
       </CaseGrid>

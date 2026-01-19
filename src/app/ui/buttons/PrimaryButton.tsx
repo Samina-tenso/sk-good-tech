@@ -25,7 +25,7 @@ const PrimaryButton = ({
         color: status ? "var(--color-stone-50)" : color,
         backdropFilter: status ? "blur(20px)" : "none",
       }}
-      className={`${props} flex-none w-fit h-auto rounded-full text-detail font-family-secondary py-2 px-4 hover:cursor-pointer  `}
+      className={`${props} flex-none w-fit h-auto rounded-full text-detail font-family-secondary py-4 px-8 hover:cursor-pointer`}
       whileHover={{
         backgroundColor: "var(--color-teal)",
         color: "var(--color-stone-50)",
