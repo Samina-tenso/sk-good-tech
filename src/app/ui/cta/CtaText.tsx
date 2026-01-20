@@ -35,7 +35,8 @@ const CtaText = () => {
         </h2>
         <p className=" text-base font-light font-family-secondary text-neutral-500 leading-[1.15] ">
           Looking to build robust data platforms, actionable analytics, or
-          scalable software systems?<br /> Let's discuss how we can help.
+          scalable software systems?
+          <br /> Let's discuss how we can help.
         </p>
       </motion.div>
     </AnimatePresence>

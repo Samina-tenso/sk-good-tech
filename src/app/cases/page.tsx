@@ -1,5 +1,5 @@
 import { fetchAllCases } from "../data/cases";
-import { Breadcrumbs} from "../ui/buttons";
+import { Breadcrumbs } from "../ui/buttons";
 import { CaseCard, CaseGrid, CaseLink } from "../ui/cases";
 
 interface Metadata {
@@ -13,12 +13,8 @@ interface Metadata {
   };
 }
 
-
-
-
-
 export default async function casesPage() {
-  const cases = await fetchAllCases(); 
+  const cases = await fetchAllCases();
   if (!cases || cases.length === 0) {
     return <p>No cases found.</p>;
   }
@@ -49,8 +45,11 @@ export default async function casesPage() {
             linkTarget={`cases/${c.slug}`}
             key={index}
           >
-           <CaseLink id={`view-case-${c.slug}`}  color="var(--color-main-light)" text="View Case">
-           </CaseLink>
+            <CaseLink
+              id={`view-case-${c.slug}`}
+              color="var(--color-main-light)"
+              text="View Case"
+            ></CaseLink>
           </CaseCard>
         ))}
       </CaseGrid>
@@ -58,21 +57,22 @@ export default async function casesPage() {
   );
 }
 
-
 export const CasesMetadata: Metadata = {
   title: "Case Studies - Real-World AI & ML Solutions",
-  description: "Explore our case studies showcasing production ML systems, data engineering platforms, and AI solutions deployed at global scale for companies like H&M, Volvo, and enterprise tech leaders.",
+  description:
+    "Explore our case studies showcasing production ML systems, data engineering platforms, and AI solutions deployed at global scale for companies like H&M, Volvo, and enterprise tech leaders.",
   keywords: [
     "ML case studies",
     "AI success stories",
     "data engineering examples",
     "production ML systems",
     "machine learning implementation",
-    "enterprise AI solutions"
+    "enterprise AI solutions",
   ],
   openGraph: {
     title: "Case Studies - Real-World AI & ML Solutions | SK Good Tech",
-    description: "See how we deliver production ML systems, data platforms, and AI solutions at scale.",
+    description:
+      "See how we deliver production ML systems, data platforms, and AI solutions at scale.",
     url: "https://www.skgood.tech/cases",
   },
 };

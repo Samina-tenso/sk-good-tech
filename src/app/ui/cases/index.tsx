@@ -17,7 +17,7 @@ export {
   CaseCard,
   CaseGrid,
   CaseGridHeader,
-  CaseLink
+  CaseLink,
 };
 
 // Barrel file to re-export all case-related components

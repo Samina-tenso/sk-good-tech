@@ -41,7 +41,6 @@ const BaseLink = ({
   const isActive =
     pathname === hrefPath && (hrefHash === "" || hrefHash === hash);
 
-
   return (
     <motion.a
       href={linkTarget}

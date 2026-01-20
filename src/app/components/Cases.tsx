@@ -1,12 +1,10 @@
 import React from "react";
 import { CaseDataProps } from "../types/index";
-import { CaseGrid, CaseGridHeader} from "../ui/cases/index";
+import { CaseGrid, CaseGridHeader } from "../ui/cases/index";
 import { CaseCard } from "../ui/cases/index";
 import { SecondaryButton } from "../ui/buttons";
 import { ArrowSVG } from "../ui/assets/index";
 import { CaseLink } from "../ui/cases/index";
-
-
 
 type CasesProps = {
   cases: CaseDataProps[];
@@ -41,8 +39,14 @@ const Cases = ({ cases }: CasesProps) => {
             image={c.image}
             linkTarget={`cases/${c.slug}`}
             key={index}
-          >  <CaseLink id={`view-case-${c.slug}`}  color="var(--color-main-light)" text="View Case">
-          </CaseLink></CaseCard>
+          >
+            {" "}
+            <CaseLink
+              id={`view-case-${c.slug}`}
+              color="var(--color-main-light)"
+              text="View Case"
+            ></CaseLink>
+          </CaseCard>
         ))}
       </CaseGrid>
     </section>

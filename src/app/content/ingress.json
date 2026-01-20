@@ -1,13 +1,6 @@
 {
-  "ingress": [
-    {
-      "paragraph": "SK Good Tech AB is a specialist consultancy delivering Data Engineering, Analytics, Machine Learning, and Software Solutions for complex, large-scale organisations."
-    },
-    {
-      "paragraph": "We combine deep technical expertise with strong people skills to navigate complex enterprise environments. Our work spans analytics platforms, business intelligence systems, ML-powered applications, and scalable software solutions across global retail, fintech, and telecom organisations."
-    },
-    {
-      "paragraph": "We help companies build robust data foundations, actionable analytics, intelligent automation, and production-grade software systems. From data pipelines and dashboards to ML models and cloud infrastructure—we deliver solutions that work, scale, and drive measurable business value."
-    }
-  ]
+  "ingress": {
+    "main": "SK Good Tech AB is a specialist consultancy delivering Data Engineering, Analytics, Machine Learning, and Software Solutions for complex, large-scale organisations.",
+    "detail": "We combine deep technical expertise with strong people skills to navigate complex enterprise environments. Our work spans analytics platforms, business intelligence systems, ML-powered applications, and scalable software solutions across global retail, fintech, and telecom organisations."
+  }
 }

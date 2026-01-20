@@ -3,7 +3,6 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { iconVariants } from "../../../utils/globalAnimations";
 
-
 const Text = () => {
   return (
     <AnimatePresence>
@@ -34,7 +33,6 @@ const TextSVG = () => (
     className={"w-[100px] h-[24px] inline-block "}
     viewBox="0 0 430 55"
     variants={iconVariants}
-
   >
     <path
       fill="currentColor"

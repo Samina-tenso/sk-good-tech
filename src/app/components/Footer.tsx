@@ -1,45 +1,47 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { PrimaryButton } from "../ui/buttons/index";
 import { MarkWhite } from "../ui/assets/logos/Mark";
 import { TextWhite } from "../ui/assets/logos/Text";
 import { BaseLink } from "../ui/buttons/index";
 import { NavLinks } from "./Nav";
+import { LinkedinLogo } from "../ui/assets/logos";
 
 const Footer = () => {
   return (
-    <footer className="relative bottom-0 h-fit bg-gradient-to-b from-main-dark to-zinc-800 text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y overflow-hidden">
-      {/* Content */}
-
-      <div className="@container z-1 flex flex-col gap-8 mt-8 md:flex-row items-start md:justify-between min-gap-2 text-base  ">
-        <div className="flex flex-col h-fit gap-8">
-          <div className="flex items-center space-x-4  pb-4 h-fit">
-            <div>
-              <MarkWhite />
-            </div>
-            <div>
-              <TextWhite />
-            </div>
+    <footer className="relative bottom-0 h-fit bg-teal-900 text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:pt-section-y pb-[20vh] overflow-hidden">
+      <div className="flex flex-col gap-[8vh] md:flex-row md:justify-between items-start font-family-primary text-base  font-family-secondary">
+        <div className=" flex flex-col gap-[8vh]">
+          <div className=" flex flex-row max-w-[14vw] gap-4 items-center ">
+            <MarkWhite />
+            <TextWhite />
           </div>
-          <div className="gap-4 md:gap-8 flex flex-col  md:max-w-[45vw] font-secondary">
-            <h2 className="text-secondary font-family-primary">
-              Have a project in mind?{" "}
-            </h2>{" "}
-            <p className="text-base font-family-secondary font-light">
-              Contact us to book a free consultation. <br /> We can show you how to
-              build smarter solutions together.
-            </p>
-            <PrimaryButton
-              id="footer-email-button"
-              color="var(--color-main-dark)"
-              text="Get in Touch"
-              bgColor="var(--color-main-light)"
-            />
+          <div className=" flex flex-col gap-[8vh] text-base">
+            <div>
+              <h2>Have a project in mind? </h2>{" "}
+              <p>
+                Contact us to book a free consultation. <br /> We can show you how
+                to build smarter solutions together.
+          </p>
+          </div>
+          <PrimaryButton
+            id="footer-email-button"
+            color="var(--color-main-dark)"
+            text="Get in Touch"
+            bgColor="var(--color-main-light)"
+          />
+          <div className="flex text-detail items-center gap-4">
+            <p>Follow us on LinkedIn</p>
+            <Link href="https://www.linkedin.com/company/sk-good-tech">
+              <LinkedinLogo />
+            </Link>
           </div>
         </div>
-        <div className="flex flex-col gap-8 ">
-          <h4 className=" text-base ">Navigation</h4>
-          <div className=" flex flex-col text-ingress space-y-4 ">
+        </div>
+        <div className="flex flex-col gap-[4vh] ">
+          <h4 className="  text-detail ">Navigation</h4>
+          <div className=" flex flex-col  space-y-4 text-base">
             {NavLinks.map((navLink, index) => (
               <BaseLink
                 key={index}
@@ -51,7 +53,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-     
     </footer>
   );
 };

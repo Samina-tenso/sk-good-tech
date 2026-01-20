@@ -1,6 +1,8 @@
 import LogoText from "./LogoText";
-export { LogoText };
-import { MarkColor, Mark, MarkWhite, MarkSVG } from "./Mark";
-export { MarkColor, Mark, MarkWhite, MarkSVG };
 import { TextSVG, TextWhite } from "./Text";
+import { LinkedinLogo } from "./Linkedin";
+import { MarkColor, Mark, MarkWhite, MarkSVG } from "./Mark";
+export { LinkedinLogo };
+export { LogoText };
+export { MarkColor, Mark, MarkWhite, MarkSVG };
 export { TextSVG, TextWhite };

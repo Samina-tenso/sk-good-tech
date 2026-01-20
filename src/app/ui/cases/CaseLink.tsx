@@ -10,9 +10,13 @@ interface CaseLinkProps {
 }
 export const CaseLink = ({ id, color, text }: CaseLinkProps) => {
   return (
-    <motion.div variants={iconVariants} id={id}  style={{ color: color }} className="z-20 inline-flex inline-flex-col gap-4  items-center font-family-secondary hover:cursor-pointer">
+    <motion.div
+      variants={iconVariants}
+      id={id}
+      style={{ color: color }}
+      className="z-20 inline-flex inline-flex-col gap-4  items-center font-family-secondary text-detail hover:cursor-pointer"
+    >
       {text} <ArrowSVG color={color} />
     </motion.div>
-  )
-}
-
+  );
+};

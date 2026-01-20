@@ -10,10 +10,16 @@ type CaseCardProps = {
   abstract?: string;
   image?: string;
   linkTarget: string;
-  children?: React.ReactNode; 
+  children?: React.ReactNode;
 };
 
-export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseCardProps) => {
+export const CaseCard = ({
+  title,
+  abstract,
+  image,
+  linkTarget,
+  children,
+}: CaseCardProps) => {
   return (
     <Link href={linkTarget} className="block">
       <motion.div
@@ -22,7 +28,7 @@ export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseC
         animate="visible"
         whileHover="hover"
         whileTap="tap"
-        className="relative group max-w-[420px] w-[100%] h-[500px] rounded-sm flex flex-col p-[clamp(1rem,2vw,1rem)]  gap-8 relative overflow-hidden hover:cursor-pointer text-main-light "
+        className="relative group max-w-[320px] w-[100%] h-[400px] rounded-sm flex flex-col p-[clamp(1rem,2vw,1rem)]  gap-8 relative overflow-hidden hover:cursor-pointer text-main-light "
       >
         {image ? (
           <Image
@@ -30,16 +36,18 @@ export const CaseCard = ({ title, abstract, image, linkTarget, children }: CaseC
             alt={title}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="absolute inset-0 z-0 object-cover  aspect-ratio-card transition-transform duration-700 md:group-hover:scale-110 "
+            className="absolute inset-0 z-0 object-cover aspect-ratio-card transition-transform duration-700 md:group-hover:scale-110 "
           />
         ) : null}
-        <div className="absolute inset-0 rounded-sm z-10 bg-zinc-800/60 " />
-        <h3 className="z-20 text-secondary font-family-primary leading-[1.2] break-words">
-            {title}
-          </h3>
-          <p className="z-20 mt-auto text-base font-family-secondary break-words">{abstract}</p>
+        <div className="absolute inset-0 rounded-sm z-10 bg-neutral-800/60 " />
+        <h3 className="z-20 text-tertiary font-family-primary leading-[1.2] break-words">
+          {title}
+        </h3>
+        <p className="z-20 mt-auto text-base font-family-secondary break-words">
+          {abstract}
+        </p>
 
-      {children}
+        {children}
       </motion.div>
     </Link>
   );

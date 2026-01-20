@@ -7,7 +7,6 @@ const CaseBackground: React.FC<CaseBackgroundProps> = ({
   caseDetails: { industry, year, services },
   clientDetails,
 }) => {
-
   return (
     <section
       id="case-background"

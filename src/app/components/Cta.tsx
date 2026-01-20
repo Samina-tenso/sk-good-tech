@@ -18,7 +18,6 @@ const Cta = () => {
           color={"var(--color-main-light)"}
         />
       </CtaWrapper>
-      
     </section>
   );
 };

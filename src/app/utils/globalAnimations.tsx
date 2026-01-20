@@ -50,4 +50,4 @@ const cardArrowVariant = {
   },
 };
 
-export { sectionVariant, itemVariant, iconVariants, cardArrowVariant,  };
+export { sectionVariant, itemVariant, iconVariants, cardArrowVariant };

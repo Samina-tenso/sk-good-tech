@@ -1,7 +1,7 @@
 import React from "react";
 type BackgroundWrapperProps = {
   id: string;
-className?: string; 
+  className?: string;
   bgColor?: string;
 };
 

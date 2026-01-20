@@ -22,18 +22,15 @@ const Nav = () => {
           variants={navLinkVariants}
           animate={clear ? "clear" : "colored"}
           id="text-logo"
-
         >
           <MarkButton
             name="logo-button press to go to top"
             props=""
             id="mark-desktop"
             linkTarget="/"
-
-
           >
-          <MarkSVG />
-       <TextSVG />
+            <MarkSVG />
+            <TextSVG />
           </MarkButton>
         </motion.div>
 

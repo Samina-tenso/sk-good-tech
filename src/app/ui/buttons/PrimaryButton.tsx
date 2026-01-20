@@ -7,7 +7,7 @@ const PrimaryButton = ({
   status,
   color,
   props,
-  id
+  id,
 }: {
   id: string;
   status?: boolean;

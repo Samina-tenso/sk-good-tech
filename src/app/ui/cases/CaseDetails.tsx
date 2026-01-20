@@ -7,7 +7,10 @@ const CaseDetails: React.FC<CaseDetailsProps> = ({
   services,
 }) => {
   return (
-    <section id="case-details" className="flex w-full h-full text-stone-50 items-start ">
+    <section
+      id="case-details"
+      className="flex w-full h-full text-stone-50 items-start "
+    >
       <div className=" flex flex-col md:flex-row justify-start items-center">
         <ul className=" w-full flex flex-col gap-[6vw] md:justify-between md:flex-row ">
           <li className="flex flex-col gap-[1vh]">

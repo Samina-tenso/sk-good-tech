@@ -37,7 +37,6 @@ const Background = ({
             d={`M0 ${i * patternsize} H600 `}
             stroke={lineColor}
             initial={{ opacity: 0.1 }}
-           
             animate={
               isInView
                 ? {

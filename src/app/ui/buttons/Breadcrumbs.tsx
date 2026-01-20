@@ -7,12 +7,10 @@ import formatBreadcrumbs from "../../utils/formattBredcrumbts";
 interface BreadcrumbsProps {
   color?: string;
 }
-export default function Breadcrumbs({ color}: BreadcrumbsProps) {
+export default function Breadcrumbs({ color }: BreadcrumbsProps) {
   const pathname = usePathname();
 
-  const segments = pathname
-    .split("/")
-    .filter(Boolean);
+  const segments = pathname.split("/").filter(Boolean);
 
   return (
     <nav aria-label="Breadcrumb">
