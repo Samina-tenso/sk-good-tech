@@ -20,12 +20,12 @@ const Ingress = () => {
         initial={"hidden"}
         animate={isInView ? "visible" : "hidden"}
         variants={sectionVariant}
-        className="h-fit flex flex-col md:flex-row gap-[8vh] font-family-secondary px-section-x-mobile md:px-section-x py-section-y-mobile md:py-[20vh]  "
+        className="h-fit flex flex-col gap-[8vh] md:flex-row md:gap-[20vh] font-family-secondary px-section-x-mobile md:px-section-x py-section-y-mobile md:py-[20vh]  "
       >
         <div className="flex-1">
           {" "}
           <h2 className="leading-none text-secondary font-family-primary">
-            Our Agency
+            About
           </h2>
         </div>
         <div className="flex-2 flex flex-col gap-[4vh] ">

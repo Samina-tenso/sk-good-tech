@@ -1,15 +1,12 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { PrimaryButton, SecondaryButton } from "../ui/buttons/index";
 import { MarkWhite } from "../ui/assets/logos/Mark";
 import { TextWhite } from "../ui/assets/logos/Text";
 import { BaseLink } from "../ui/buttons/index";
 import { NavLinks } from "./Nav";
 import { LinkedinLogo } from "../ui/assets/logos";
-import Services from "./Services";
 import services from "../content/services.json";
-import { s } from "framer-motion/dist/types.d-Cjd591yU";
 
 
 const Footer = () => {
@@ -18,7 +15,7 @@ const Footer = () => {
     <footer className="relative bottom-0 h-fit bg-teal-900 text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:pt-section-y pb-[20vh] overflow-hidden">
       <div className="flex flex-col gap-[8vh] md:flex-row md:justify-between items-start font-family-primary text-base  font-family-secondary">
         <div className=" flex flex-col gap-[8vh]">
-          <div className=" flex flex-row max-w-[14vw] gap-4 items-center ">
+          <div className=" flex flex-row max-w-[20vh] md:max-w-[14vw] gap-4 items-center ">
             <MarkWhite />
             <TextWhite />
           </div>
@@ -31,15 +28,7 @@ const Footer = () => {
           </p>
           
           </div>
-          <div className=" text-detail flex flex-col gap-[4vh]">
-            <Link className="flex items-start underline underline-offset-2 gap-4" href="https://www.linkedin.com/company/sk-good-tech">
-              <p>LinkedIn</p> <LinkedinLogo />
-            </Link>
-            <div className="text-main-light/50">
-            <p>© 2024 SK Good Tech</p>
-            <p>All rights reserved</p>
-            </div>
-          </div>
+          
         </div>
         </div>
         <div className=" flex flex-col gap-[4vh]">
@@ -72,7 +61,17 @@ const Footer = () => {
             ))}
           </div>
         </div>
+      
       </div>
+      <div className=" text-detail flex flex-col gap-[4vh] mt-[8vh] ">
+            <Link className="flex items-start underline underline-offset-2 gap-4" href="https://www.linkedin.com/company/sk-good-tech">
+              <p>LinkedIn</p> <LinkedinLogo />
+            </Link>
+            <div className="text-main-light/50">
+            <p>© 2024 SK Good Tech</p>
+            <p>All rights reserved</p>
+            </div>
+          </div>
     </footer>
   );
 };
