@@ -1,29 +1,27 @@
 import { fetchAllCases } from "../data/cases";
-import { ArrowSVG } from "../ui/assets";
-import { BaseLink, SecondaryButton } from "../ui/buttons";
+import { Breadcrumbs} from "../ui/buttons";
 import { CaseCard, CaseGrid, CaseLink } from "../ui/cases";
+
+interface Metadata {
+  title: string;
+  description: string;
+  keywords: string[];
+  openGraph: {
+    title: string;
+    description: string;
+    url: string;
+  };
+}
+
+
+
+
+
 export default async function casesPage() {
-  const cases = await fetchAllCases(); // dont want to refetch on client side memoize data
-
-
+  const cases = await fetchAllCases(); 
   if (!cases || cases.length === 0) {
     return <p>No cases found.</p>;
   }
-  // const numColumns = 3;
-  // const batched = batchArray({ cases, numColumns }); // ✅ Single call, no await needed
-
-  // // ✅ Debug with safety checks
-  // console.log("Batched Cases:", batched);
-  // console.log("First column cases count:", batched[0]?.cases?.length);
-
-  // if (batched[0]?.cases?.length > 0) {
-  //   const firstCase = batched[0].cases[0];
-  //   console.log("First Case:", firstCase);
-  //   console.log("First Case Title:", firstCase.title);
-  //   console.log("Available keys:", Object.keys(firstCase));
-  // } else {
-  //   console.log("No cases in first column");
-  // }
 
   return (
     <section
@@ -31,6 +29,7 @@ export default async function casesPage() {
       className="bg-main-dark relative px-section-x-mobile md:px-section-x py-section-y-mobile md:py-section-y "
     >
       <div className="flex flex-col text-main-light pb-16 mt-[16vh] md:pb-24 ">
+        <Breadcrumbs color="main-light" />
         <h1 className="text-primary font-family-primary mr-auto text-left ">
           All Cases
         </h1>
@@ -58,3 +57,22 @@ export default async function casesPage() {
     </section>
   );
 }
+
+
+export const CasesMetadata: Metadata = {
+  title: "Case Studies - Real-World AI & ML Solutions",
+  description: "Explore our case studies showcasing production ML systems, data engineering platforms, and AI solutions deployed at global scale for companies like H&M, Volvo, and enterprise tech leaders.",
+  keywords: [
+    "ML case studies",
+    "AI success stories",
+    "data engineering examples",
+    "production ML systems",
+    "machine learning implementation",
+    "enterprise AI solutions"
+  ],
+  openGraph: {
+    title: "Case Studies - Real-World AI & ML Solutions | SK Good Tech",
+    description: "See how we deliver production ML systems, data platforms, and AI solutions at scale.",
+    url: "https://www.skgood.tech/cases",
+  },
+};
