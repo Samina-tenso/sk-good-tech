@@ -134,7 +134,7 @@ export default function RootLayout({
     ],
     sameAs: [
       // Add your social media profiles here when available
-      // 'https://www.linkedin.com/company/skgoodtech',
+    'https://www.linkedin.com/company/skgoodtech',
       // 'https://github.com/skgoodtech',
     ],
     address: {
