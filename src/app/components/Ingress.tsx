@@ -20,7 +20,7 @@ const Ingress = () => {
         initial={"hidden"}
         animate={isInView ? "visible" : "hidden"}
         variants={sectionVariant}
-        className="h-fit flex flex-col gap-[8vh] md:flex-row md:gap-[20vh] font-family-secondary px-section-x-mobile md:px-section-x py-section-y-mobile md:py-[20vh]  "
+        className="h-fit flex flex-col gap-[8vh] md:flex-row md:gap-[20vh] px-section-x-mobile md:px-section-x py-section-y-mobile md:py-[20vh]  "
       >
         <div className="flex-1">
           {" "}
@@ -31,13 +31,13 @@ const Ingress = () => {
         <div className="flex-2 flex flex-col gap-[4vh] ">
           <motion.p
             key={"main-ingress"}
-            className=" text-base font-family-secondary text-neutral-500 first:text-main-dark first:text-ingress"
+            className=" text-ingress text-teal-950 leading-[1.25] font-family-secondary"
           >
             {main}
           </motion.p>
           <motion.p
             key={"detail-ingress"}
-            className=" text-base font-family-secondary text-neutral-800 first:text-main-dark first:text-ingress"
+            className=" text-base font-family-secondary text-neutral-500"
           >
             {detail}
           </motion.p>

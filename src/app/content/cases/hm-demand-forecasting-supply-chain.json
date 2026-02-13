@@ -1,6 +1,6 @@
 {
   "slug": "hm-demand-forecasting-supply-chain",
-  "title": "Demand Forecasting and Supply Chain",
+  "title": "Demand Forecasting & Supply Chain",
   "image": "https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&fit=crop&w=1600&q=80",
   "abstract": "Building reliable production-grade ML to support demand forecasting, procurement, and supply chain decision-making at global scale.",
   "client": {

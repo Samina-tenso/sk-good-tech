@@ -46,7 +46,7 @@ const ListItem = ({
       variants={listVariants}
       className="@container flex flex-col gap-[4vw] py-[4vh] md:py-[8vh] text-start items-start md:flex-row justify-between font-family-secondary border-b border-zinc-200 last:border-none"
     >
-      <motion.h3 className="text-tertiary flex-1 leading-none">
+      <motion.h3 className="text-tertiary flex-1 leading-[1.25]">
         {title}
       </motion.h3>
       <div className="md:flex-2 flex flex-col text-base font-light text-neutral-500 ">

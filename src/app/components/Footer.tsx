@@ -12,7 +12,7 @@ import services from "../content/services.json";
 const Footer = () => {
   const servicesList = services.services;
   return (
-    <footer className="relative bottom-0 h-fit bg-teal-900 text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:pt-section-y pb-[20vh] overflow-hidden">
+    <footer className="relative bottom-0 h-fit bg-teal-950 text-main-light px-section-x-mobile md:px-section-x py-section-y-mobile md:pt-section-y pb-[20vh] overflow-hidden">
       <div className="flex flex-col gap-[8vh] md:flex-row md:justify-between items-start font-family-primary text-base  font-family-secondary">
         <div className=" flex flex-col gap-[8vh]">
           <div className=" flex flex-row max-w-[20vh] md:max-w-[14vw] gap-4 items-center ">

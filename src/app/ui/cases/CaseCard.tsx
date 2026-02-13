@@ -39,8 +39,8 @@ export const CaseCard = ({
             className="absolute inset-0 z-0 object-cover aspect-ratio-card transition-transform duration-700 md:group-hover:scale-110 "
           />
         ) : null}
-        <div className="absolute inset-0 rounded-sm z-10 bg-neutral-800/60 " />
-        <h3 className="z-20 text-tertiary font-family-primary leading-[1.2] break-words">
+        <div className="absolute inset-0 rounded-sm z-10 bg-teal-600 group-hover:bg-zinc-900/50 transition-all duration-500 ease-in-out" />
+        <h3 className="z-20 text-tertiary font-family-secondary leading-[1.25] break-words">
           {title}
         </h3>
         <p className="z-20 mt-auto text-base font-family-secondary break-words">
