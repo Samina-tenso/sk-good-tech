@@ -8,6 +8,7 @@ const NavLinks = [
   { name: "Services", href: "/#services", key: "Services" },
   { name: "About", href: "/#about", key: "About" },
   { name: "Cases", href: "/cases", key: "Cases" },
+  { name: "Mjuk", href: "/mjuk", key: "Mjuk" },
 ];
 const navBgVariants = {
   clear: {

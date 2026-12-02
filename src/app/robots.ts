@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: {
-      userAgent: "*",
+      userAgent: "GPTBot, OAI-SearchBot, Google-Extended, ClaudeBot, Claude-SearchBot, Claude-SearchBot, Applebot-Extended",
       allow: "/",
       disallow: ["/private/", "/admin/"],
     },
