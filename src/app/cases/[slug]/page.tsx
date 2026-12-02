@@ -1,9 +1,12 @@
 import React from "react";
-import Image from "next/image";
 import Script from "next/script";
 import { fetchCaseBySlug, getCaseSlugs } from "../../data/cases";
-import { CaseBackground, CaseNotFound, CaseContent } from "../../ui/cases";
-import { BackgroundWrapper } from "../../ui/assets/index";
+import {
+  CaseBackground,
+  CaseNotFound,
+  CaseContent,
+  CaseHeroImage,
+} from "../../ui/cases";
 
 type Params = {
   params: Promise<{ slug: string }>;
@@ -57,26 +60,14 @@ export default async function CasePage(props: Params) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
       />
       <div className="fixed inset-0 -z-20 h-[100vh] top-0 w-full overflow-hidden">
-        {caseData.image ? (
-          <>
-            <BackgroundWrapper
-              id="case-background-image-overlay"
-              bgColor="main-dark"
-            />
-            <Image
-              src={caseData.image}
-              alt={caseData.title}
-              fill
-              priority
-              sizes="w-full h-full"
-              className="object-cover"
-            />
-          </>
-        ) : (
-          <BackgroundWrapper
-            id="case-background-overlay"
-            className="inset-0 w-full h-full  pointer-events-none bg-linear-to-b from-main-dark from-0% via-teal-700 via-50% to-main-light to-100%"
-          />
+        {/* Gradient fallback: shown when there is no image or it fails to load */}
+        <div
+          id="case-background-overlay"
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-linear-to-b from-main-dark from-0% via-teal-700 via-50% to-main-light to-100%"
+        />
+        {caseData.image && (
+          <CaseHeroImage src={caseData.image} alt={caseData.title} />
         )}
       </div>
 
