@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import hero from "../content/hero.json";
 import buttons from "../content/buttons.json";
 import { sectionVariant } from "../utils/index";

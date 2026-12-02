@@ -1,7 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import Script from "next/script";
-import { IBM_Plex_Sans, Inter } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Suspense } from "react";
 import Loading from "./loading";
@@ -13,10 +14,12 @@ const IbmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
 });
 
-const InterFont = Inter({
-  weight: ["400", "500", "600", "700"],
+// Inter is self-hosted: Google Fonts intermittently serves Inter URLs that
+// Turbopack's next/font/google loader cannot parse, which breaks the build.
+const InterFont = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-inter",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {

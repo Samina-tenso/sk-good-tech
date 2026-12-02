@@ -37,7 +37,7 @@ const GridBlock = ({ shouldAnimate }: { shouldAnimate: boolean }) => {
   );
 };
 
-export default function BackgroundGrid({}: {}) {
+export default function BackgroundGrid() {
   const [numSquares, setNumSquares] = useState(0);
   const gridRef = useRef<HTMLDivElement>(null); // ✅ Internal ref for the grid itself
 

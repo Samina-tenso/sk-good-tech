@@ -5,11 +5,7 @@ type BackgroundWrapperProps = {
   bgColor?: string;
 };
 
-const BackgroundWrapper = ({
-  id,
-  className,
-  bgColor,
-}: BackgroundWrapperProps) => {
+const BackgroundWrapper = ({ id, bgColor }: BackgroundWrapperProps) => {
   return (
     <div
       id={id}

@@ -1,4 +1,4 @@
-import { LogoText, MarkSVG, TextSVG } from "@/app/ui/assets/logos";
+import { MarkSVG, TextSVG } from "@/app/ui/assets/logos";
 import React from "react";
 import { PrimaryButton, BaseLink, MarkButton } from "../../ui/buttons";
 import buttons from "../../content/buttons.json";

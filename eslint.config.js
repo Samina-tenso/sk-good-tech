@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import typescript from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import prettierConfig from "eslint-config-prettier";
-import pluginNext from "eslint-plugin-next";
+import pluginNext from "@next/eslint-plugin-next";
 
 export default [
   js.configs.recommended,
@@ -28,7 +28,7 @@ export default [
     },
     plugins: {
       "@typescript-eslint": typescript,
-      "next": pluginNext,
+      "@next/next": pluginNext,
     },
     rules: {
       ...typescript.configs.recommended.rules,

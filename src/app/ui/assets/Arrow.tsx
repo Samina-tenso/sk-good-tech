@@ -6,7 +6,7 @@ type ArrowProps = {
   color: string;
   direction?: string;
 };
-const ArrowSVG = ({ color, direction }: ArrowProps) => (
+const ArrowSVG = ({ direction }: ArrowProps) => (
   <motion.div
     variants={cardArrowVariant}
     id="arrow-wrapper"

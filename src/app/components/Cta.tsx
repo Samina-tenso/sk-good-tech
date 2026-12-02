@@ -1,7 +1,5 @@
 import React from "react";
-import { PrimaryButton } from "../ui/buttons";
 import { CtaText, CtaWrapper } from "../ui/cta/index";
-import Background from "../ui/assets/Background";
 
 const Cta = () => {
   return (
