@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Lora } from "next/font/google";
+import localFont from "next/font/local";
 import MjukPage from "./MjukPage";
 
-const lora = Lora({
-  weight: ["400", "500", "600", "700"],
+// Self-hosted: see the note in app/layout.tsx.
+const lora = localFont({
+  src: "../fonts/lora-latin-wght-normal.woff2",
+  weight: "400 700",
   variable: "--font-lora",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {

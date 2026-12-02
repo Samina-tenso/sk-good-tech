@@ -1,21 +1,23 @@
 import React from "react";
 import type { Metadata } from "next";
 import Script from "next/script";
-import { IBM_Plex_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Suspense } from "react";
 import Loading from "./loading";
 import Footer from "./components/Footer";
 import NavigationWrapper from "./components/Nav/navWrapper";
-const IbmPlexSans = IBM_Plex_Sans({
-  weight: ["200", "400", "700"],
+// Fonts are self-hosted: Google Fonts intermittently serves font URLs that
+// Turbopack's next/font/google loader cannot parse, which breaks the build.
+const IbmPlexSans = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-sans-latin-200-normal.woff2", weight: "200" },
+    { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-sans-latin-700-normal.woff2", weight: "700" },
+  ],
   variable: "--font-ibm-plex-sans",
-  subsets: ["latin"],
 });
 
-// Inter is self-hosted: Google Fonts intermittently serves Inter URLs that
-// Turbopack's next/font/google loader cannot parse, which breaks the build.
 const InterFont = localFont({
   src: "./fonts/inter-latin-wght-normal.woff2",
   weight: "100 900",
