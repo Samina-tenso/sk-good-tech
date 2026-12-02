@@ -427,19 +427,14 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
       </header>
       <section id="top" style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(32px, 5vw, 72px) 24px clamp(64px, 7vw, 104px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "clamp(48px, 6vw, 96px)" }}>
         <div className="enter" style={{ flex: "1 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "30px" }}>
-          <p style={{ margin: "0", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", fontSize: "15px", color: "#6B5446" }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "5px 12px 5px 10px", borderRadius: "999px", background: "#F0C4BC", color: "#2B1E16", fontWeight: "500" }}><span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#4A5A2A" }}></span>Prototyp</span>
-          </p>
           <h1 className="soft" style={{ margin: "0", fontWeight: "650", fontSize: "clamp(58px, 8.4vw, 128px)", lineHeight: "0.98", letterSpacing: "-0.03em" }}>
             <span style={{ display: "block" }}>Berätta om</span>
             <span style={{ display: "block" }}>din dag.</span>
             <span style={{ display: "block", paddingLeft: "clamp(24px, 6vw, 96px)", color: "#C65A28" }}>Mjuk lyssnar.</span>
           </h1>
-          <p style={{ margin: "0", maxWidth: "36ch", fontSize: "clamp(19px, 1.5vw, 21px)", color: "#6B5446" }}>Prata eller skriv i din egen takt. Mjuk ställer en fråga i taget, gör en kort dagbok av det du berättar och visar hur andra i samma situation har gjort.</p>
+          <p style={{ margin: "0", maxWidth: "36ch", fontSize: "clamp(19px, 1.5vw, 21px)", color: "#6B5446" }}>Prata eller skriv i din egen takt. Mjuk ställer en fråga i taget och gör en kort dagbok av det du berättar. Du kan också få tips från filmer, poddar och texter som andra i samma situation har delat i appen.</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-            <a href="mailto:sathvik@skgood.tech?subject=Demo%20av%20Mjuk" className="btn btn-ink" style={{ display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 28px", borderRadius: "999px", background: "#2B1E16", color: "#FFF4E8", fontWeight: "700", textDecoration: "none" }}>Boka en demo</a>
-            <a href="#sa-funkar-det" className="btn btn-line" style={{ display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 24px", borderRadius: "999px", boxShadow: "inset 0 0 0 1.5px rgba(43,30,22,0.4)", color: "#2B1E16", fontWeight: "500", textDecoration: "none" }}>Se hur det funkar</a>
-          </div>
+            <a href="mailto:sathvik@skgood.tech?subject=Demo%20av%20Mjuk" className="btn btn-ink" style={{ display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 28px", borderRadius: "999px", background: "#2B1E16", color: "#FFF4E8", fontWeight: "700", textDecoration: "none" }}>Boka en demo</a>          </div>
           <p style={{ margin: "0", fontSize: "15px", color: "#6B5446" }}>Mjuk är en AI, ingen människa och ingen terapeut. Den ger inga råd.</p>
         </div>
         <div className="enter-2" style={{ flex: "0 1 460px", minWidth: "280px", position: "relative", margin: "0 auto" }}>
@@ -457,7 +452,7 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
               <circle cx="68" cy="68" r="58" fill="none" stroke="#FFF4E8" strokeWidth="1" strokeDasharray="2 4"></circle>
               <path id="stamp-ring" d="M68 68 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" fill="none"></path>
               <text fontFamily="Inter, sans-serif" fontSize="12.5" fontWeight="700" letterSpacing="2.6" fill="#FFF4E8">
-                <textPath href="#stamp-ring">PROTOTYP • EN AI SOM LYSSNAR •</textPath>
+                <textPath href="#stamp-ring">NU I DRIFT • EN AI SOM LYSSNAR •</textPath>
               </text>
             </svg>
           </div>
@@ -1061,20 +1056,12 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
           <h2 className="soft" style={{ margin: "0", maxWidth: "12ch", fontWeight: "650", fontSize: "clamp(50px, 7vw, 112px)", lineHeight: "0.94", letterSpacing: "-0.03em" }}>Vill du träffa Mjuk på riktigt?</h2>
           <p style={{ margin: "0", maxWidth: "40ch", fontSize: "19px", color: "#FFF4E8" }}>Boka 20 minuter med den som byggt den. Vi visar prototypen live, chattdagboken och hur man söker tips i chatten, och pratar om hur den kan passa ert projekt.</p>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px 20px", alignItems: "center" }}>
-            <a href="mailto:sathvik@skgood.tech?subject=Demo%20av%20Mjuk" className="btn btn-cream" style={{ display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 30px", borderRadius: "999px", background: "#FFF4E8", color: "#2B1E16", fontWeight: "700", textDecoration: "none" }}>Boka en demo</a>
-            <span style={{ fontSize: "16px", color: "#FFF4E8" }}>eller mejla <a href="mailto:sathvik@skgood.tech" style={{ color: "inherit", textUnderlineOffset: "3px" }}>sathvik@skgood.tech</a></span>
-          </div>
+            <a href="mailto:sathvik@skgood.tech?subject=Demo%20av%20Mjuk" className="btn btn-cream" style={{ display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 30px", borderRadius: "999px", background: "#FFF4E8", color: "#2B1E16", fontWeight: "700", textDecoration: "none" }}>Boka en demo</a>          </div>
           <div style={{ width: "min(100%, 500px)", aspectRatio: "1 / 1.02", marginTop: "clamp(28px, 4vw, 56px)", borderRadius: "1000px 1000px 0 0", overflow: "hidden", background: "radial-gradient(ellipse 90% 70% at 50% 40%, #DECBC4 0%, #D3BBB4 55%, #C6ADA5 100%)", position: "relative", boxShadow: "0 0 0 10px #F4D27A" }}>
             <img src="/mjuk/mjuk-vinkar.jpg" alt="Mjuk vinkar och ler" className="felt" style={{ position: "absolute", left: "3%", top: "8%", width: "94%", height: "auto", display: "block" }} />
           </div>
         </div>
       </section>
-      <footer style={{ background: "#6E2F17", color: "#F6D6C0" }}>
-        <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "28px 24px 40px", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", fontSize: "15px" }}>
-          <p style={{ margin: "0" }}>Mjuk är ett arbetsnamn och en prototyp från SK Good Tech.</p>
-          <p style={{ margin: "0" }}>Mockup. Bilder och exempelinnehåll är platshållare.</p>
-        </div>
-      </footer>
     </div>
       </div>
     );
