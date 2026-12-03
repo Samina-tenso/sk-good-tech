@@ -608,7 +608,7 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
             <div style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexWrap: "wrap", gap: "clamp(28px, 5vw, 72px)" }}>
               <div style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px", paddingTop: "8px" }}>
                 <h3 className="soft" style={{ margin: "0", fontWeight: "620", fontSize: "clamp(30px, 3.2vw, 44px)", lineHeight: "1.02", letterSpacing: "-0.02em" }}>Hitta berättelser från andra som varit där</h3>
-                <p style={{ margin: "0", maxWidth: "40ch", color: "#6B5446" }}>Under fliken För dig visar Mjuk filmer, poddar och tips från människor i samma situation, utifrån det du själv har berättat. Du kan också fråga efter tips direkt i chatten.</p>
+                <p style={{ margin: "0", maxWidth: "40ch", color: "#6B5446" }}>Under fliken För dig visar Mjuk filmer, poddar och tips från människor i samma situation, utifrån det du själv har berättat. Innehållet kommer både från människor med egen erfarenhet och från myndigheter, ideella organisationer och andra aktörer i civilsamhället. Du kan också fråga efter tips direkt i chatten.</p>
               </div>
               <div style={{ flex: "1.35 1 480px", minWidth: "0", background: "#F7C9A3", borderRadius: "36px", padding: "clamp(18px, 3vw, 40px)" }}>
                 <div ref={v.setStories} style={{ background: "#FFF8F0", borderRadius: "26px", padding: "clamp(18px, 2.4vw, 28px) clamp(20px, 2.6vw, 32px)", boxShadow: "0 24px 50px -36px rgba(122,59,28,0.6)" }}>
@@ -1030,6 +1030,7 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
         <div style={{ flex: "1 1 480px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
           <h2 className="soft" style={{ margin: "0", maxWidth: "16ch", fontWeight: "650", fontSize: "clamp(42px, 5.6vw, 84px)", lineHeight: "0.98", letterSpacing: "-0.025em" }}>Ni samlar redan erfarenheter. Mjuk är vägen in till dem.</h2>
           <p style={{ margin: "0", maxWidth: "44ch", color: "#6B5446" }}>Många projekt filmar, poddar och skriver ner hur det är att leva med något. Svårare är att få rätt berättelse till rätt person. Mjuk kopplas till ert eget innehåll och föreslår det när någon berättar om något liknande.</p>
+          <p style={{ margin: "0", maxWidth: "44ch", color: "#6B5446" }}>Mjuk anpassas efter er. Frågorna, tonen, språket och utseendet formas efter era behov och de personer ni finns till för, så att det känns som ert eget verktyg.</p>
         </div>
         <dl style={{ flex: "1 1 400px", minWidth: "0", margin: "0", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
           <div style={{ background: "#F8DCC4", borderRadius: "28px 28px 28px 8px", padding: "26px", display: "flex", flexDirection: "column", gap: "6px" }}>
