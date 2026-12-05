@@ -14,23 +14,11 @@ import "./mjuk.css";
 
 type Phase = "dots1" | "q1" | "draft" | "sent" | "dots2" | "q2" | "done";
 type Mode = "listen" | "think" | "ask";
-type ResourceType = "Film" | "Podd" | "Tips" | "Text";
-type Filter = "Allt" | ResourceType;
-
-interface Resource {
-  type: ResourceType;
-  meta: string;
-  title: string;
-  tags: string[];
-}
 
 interface State {
   mode: Mode;
   phase: Phase;
   paused: boolean;
-  sq: string;
-  sType: Filter;
-  sUser: boolean;
   stories: "ready" | "armed" | "in";
   q1n: number;
   dn: number;
@@ -76,18 +64,6 @@ const DRAFT =
   "Rätt okej. Men hissen var trasig igen, så jag missade början av första lektionen.";
 const Q2 = "Det låter tröttsamt. Hur kändes det när du kom in sent?";
 
-const RESOURCES: Resource[] = [
-  { type: "Film", meta: "Film, 3 min", title: "”Jag mejlar läraren innan, så slipper jag förklara i dörren”", tags: ["skola", "hiss", "sen", "lärare"] },
-  { type: "Tips", meta: "Tips", title: "Så felanmäler du en trasig hiss, och vem som ska svara", tags: ["hiss", "skola", "tillgänglighet"] },
-  { type: "Podd", meta: "Podd, 12 min", title: "Att be om anpassningar utan att känna sig jobbig", tags: ["skola", "prov", "anpassning"] },
-  { type: "Text", meta: "Text, 4 min", title: "Extra tid på prov: så ansöker du", tags: ["prov", "skola", "anpassning"] },
-  { type: "Film", meta: "Film, 5 min", title: "Första veckan med en ny assistent", tags: ["assistans", "assistent", "lss"] },
-  { type: "Tips", meta: "Tips", title: "Färdtjänst när bussen inte går att ta", tags: ["resa", "buss", "färdtjänst"] },
-  { type: "Podd", meta: "Podd, 20 min", title: "Att träffa vänner när det är krångligt att ta sig dit", tags: ["vänner", "resa", "fritid"] },
-  { type: "Text", meta: "Text, 3 min", title: "Vad är personlig assistans? En kort förklaring", tags: ["assistans", "lss", "assistent"] },
-];
-const QUERIES = ["hiss", "prov", "assistans"];
-
 const MODES: Record<Mode, { label: string; img: string; alt: string; dot: string }> = {
   listen: { label: "Lyssnar", img: "/mjuk/mjuk-lyssnar.jpg", alt: "Mjuk, en grön filtfigur med svamphatt, står och lyssnar", dot: "#F2873A" },
   think: { label: "Tänker", img: "/mjuk/mjuk-tanker.jpg", alt: "Mjuk tänker med tassen mot hakan", dot: "#F0C4BC" },
@@ -99,18 +75,15 @@ const FEATURES = [
   { title: "Skriv när du vill", body: "Text är en lika bra väg in som tal. Byt när som helst, mitt i ett samtal." },
   { title: "Dagens sammanfattning", body: "Samtalet blir en kort sida i jag-form som du ändrar och godkänner själv." },
   { title: "Tips i chatten", body: "Fråga Mjuk efter tips, eller få filmer, poddar och tips från andra utifrån det du har berättat." },
+  { title: "Hitta information", body: "Fråga med egna ord i chatten. Mjuk letar bara hos organisationer vi har godkänt och visar deras egna ord, med länk dit." },
+  { title: "Läs upp frågorna högt", body: "Mjuk kan läsa upp sina frågor och det den hittar, till exempel ”1177 skriver: …”. Ett val i inställningarna." },
+  { title: "Låt Mjuk stå still", body: "För den som inte vill ha rörelse på skärmen. Ett val i inställningarna, och Mjuk står stilla." },
+  { title: "På hemskärmen", body: "Mjuk kan läggas på telefonens hemskärm och öppnas då utan webbläsarens ramar, som en app." },
   { title: "Krisregler först", body: "Varje svar kontrolleras innan någon AI ser det. Vid tecken på kris visas var du får hjälp." },
   { title: "Ladda ner allt, ta bort allt", body: "Allt du sparat ligger samlat. Ett tryck för att ta med det, ett för att radera." },
   { title: "Lättläst och bildstöd", body: "Kortare frågor och bilder till för den som vill. Tillgänglighet enligt WCAG 2.2 AA." },
   { title: "Svenska och engelska", body: "Svenska är huvudspråket. Engelska finns för den som hellre pratar det." },
 ];
-
-const THUMBS: Record<ResourceType, string> = {
-  Film: "flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #DECBC4, #C6ADA5);",
-  Podd: "flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; background: #F0C4BC;",
-  Tips: "flex: 0 0 auto; width: 46px; height: 52px; margin: 0 3px; border-radius: 23px 23px 8px 8px; background: #4A5A2A;",
-  Text: "flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px; background: #F4D27A;",
-};
 
 const PHASE_ORDER: Phase[] = ["dots1", "q1", "draft", "sent", "dots2", "q2", "done"];
 
@@ -124,9 +97,6 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
     mode: "listen",
     phase: "done",
     paused: false,
-    sq: "",
-    sType: "Allt",
-    sUser: false,
     stories: "ready",
     q1n: 0,
     dn: 0,
@@ -136,18 +106,14 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
 
   private tos: Timer[] = [];
   private ints: ReturnType<typeof setInterval>[] = [];
-  private sTos: Timer[] = [];
-  private sInts: ReturnType<typeof setInterval>[] = [];
   private storyTimers: Timer[] = [];
   private storyInterval: ReturnType<typeof setInterval> | null = null;
   private paused = false;
   private chatStarted = false;
   private storiesStarted = false;
-  private searchStarted = false;
 
   componentWillUnmount() {
     this.stop();
-    this.stopSearch();
     this.storyTimers.forEach(clearTimeout);
     if (this.storyInterval) clearInterval(this.storyInterval);
   }
@@ -248,52 +214,6 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
     this.storyInterval = setInterval(cycle, 9000);
   };
 
-  // ----- search demo -----
-  private sAfter(ms: number, fn: () => void) {
-    this.sTos.push(setTimeout(fn, ms));
-  }
-
-  private stopSearch() {
-    this.sTos.forEach(clearTimeout);
-    this.sInts.forEach(clearInterval);
-    this.sTos = [];
-    this.sInts = [];
-  }
-
-  private searchLoop(i: number) {
-    if (this.state.sUser) return;
-    const q = QUERIES[i % QUERIES.length];
-    let n = 0;
-    const id = setInterval(() => {
-      n += 1;
-      this.setState({ sq: q.slice(0, n) });
-      if (n >= q.length) {
-        clearInterval(id);
-        this.sAfter(2800, () => {
-          this.setState({ sq: "" });
-          this.sAfter(900, () => this.searchLoop(i + 1));
-        });
-      }
-    }, 120);
-    this.sInts.push(id);
-  }
-
-  private setSearch = (el: HTMLDivElement | null) => {
-    if (!el || this.searchStarted || prefersReducedMotion()) return;
-    this.searchStarted = true;
-    this.sAfter(1400, () => this.searchLoop(0));
-  };
-
-  private onSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    this.stopSearch();
-    this.setState({ sq: e.target.value, sUser: true });
-  };
-
-  private onSearchFocus = () => {
-    this.stopSearch();
-    if (!this.state.sUser) this.setState({ sUser: true, sq: "" });
-  };
-
   // ----- derived values for the markup -----
   private renderVals() {
     const ph = this.state.phase;
@@ -309,20 +229,6 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
     const segBase =
       "min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; ";
 
-    const q = (this.state.sq || "").trim().toLowerCase();
-    const sType = this.state.sType;
-    let hits = RESOURCES.filter(
-      (r) =>
-        (sType === "Allt" || r.type === sType) &&
-        (!q ||
-          r.title.toLowerCase().includes(q) ||
-          r.tags.some((t) => t.includes(q))),
-    );
-    if (!q) hits = hits.slice(0, 4);
-    const count = hits.length;
-    const chipBase =
-      "min-height: 36px; padding: 0 13px; border-radius: 999px; border: 0; font: inherit; font-size: 13px; cursor: pointer; ";
-    const filters: Filter[] = ["Allt", "Film", "Podd", "Tips", "Text"];
 
     return {
       // hero
@@ -375,35 +281,6 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
       chatCtrlLabel: this.state.paused ? "Spela igen" : "Pausa",
       setStories: this.setStories,
       storiesCls: this.state.stories,
-      // search
-      sq: this.state.sq,
-      onSearch: this.onSearch,
-      onSearchFocus: this.onSearchFocus,
-      setSearch: this.setSearch,
-      sChips: filters.map((t) => ({
-        label: t,
-        pressed: sType === t,
-        pick: () => {
-          this.stopSearch();
-          this.setState({ sType: t, sUser: true });
-        },
-        style:
-          chipBase +
-          (sType === t
-            ? "background: #2B1E16; color: #FFF4E8;"
-            : "background: #F8DCC4; color: #2B1E16;"),
-      })),
-      sResults: hits.slice(0, 4).map((r) => ({
-        meta: r.meta + ", exempel",
-        title: r.title,
-        thumb: THUMBS[r.type],
-      })),
-      sLabel: q
-        ? count === 1
-          ? "1 träff för ”" + this.state.sq.trim() + "”"
-          : count + " träffar för ”" + this.state.sq.trim() + "”"
-        : "Utvalt för dig",
-      sEmpty: q !== "" && count === 0,
     };
   }
 
@@ -511,7 +388,7 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
             <div style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexWrap: "wrap", gap: "clamp(28px, 5vw, 72px)", paddingBottom: "clamp(64px, 8vw, 120px)" }}>
               <div style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px", paddingTop: "8px" }}>
                 <h3 className="soft" style={{ margin: "0", fontWeight: "620", fontSize: "clamp(30px, 3.2vw, 44px)", lineHeight: "1.02", letterSpacing: "-0.02em" }}>Prata eller skriv om din dag</h3>
-                <p style={{ margin: "0", maxWidth: "40ch", color: "#6B5446" }}>Tryck på mikrofonen och börja prata, eller skriv om du hellre vill det. Mjuk lyssnar, bekräftar det du sagt och ställer en följdfråga. Inga råd, inga tester, ingen tom ruta att stirra på.</p>
+                <p style={{ margin: "0", maxWidth: "40ch", color: "#6B5446" }}>Tryck på mikrofonen och börja prata, eller skriv om du hellre vill det. Mjuk lyssnar, bekräftar det du sagt och ställer en följdfråga. Orden dyker upp på skärmen medan du pratar, och du kan rätta dem innan de skickas. Inga råd, inga tester, ingen tom ruta att stirra på.</p>
               </div>
               <div style={{ flex: "1.35 1 480px", minWidth: "0", background: "#F0C4BC", borderRadius: "36px", padding: "clamp(18px, 3vw, 40px)" }}>
                 <div ref={v.setChat} style={{ background: "#FFF8F0", borderRadius: "26px 26px 26px 8px", padding: "clamp(22px, 3vw, 36px)", display: "flex", flexDirection: "column", gap: "20px", boxShadow: "0 24px 50px -36px rgba(122,52,40,0.55)" }}>
@@ -568,6 +445,10 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
                       </svg>
                     </button>
                   </form>
+                  <p style={{ margin: "-6px 0 0", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 14px", fontSize: "14px", color: "#6B5446" }}>
+                    <span>Dina ord dyker upp här medan du pratar.</span>
+                    <button type="button" className="btn" style={{ minHeight: "32px", padding: "0 2px", border: "0", background: "transparent", font: "inherit", fontSize: "14px", fontWeight: "600", color: "#2B1E16", textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" }}>Rätta orden</button>
+                  </p>
                 </div>
               </div>
             </div>
@@ -608,7 +489,7 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
             <div style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexWrap: "wrap", gap: "clamp(28px, 5vw, 72px)" }}>
               <div style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px", paddingTop: "8px" }}>
                 <h3 className="soft" style={{ margin: "0", fontWeight: "620", fontSize: "clamp(30px, 3.2vw, 44px)", lineHeight: "1.02", letterSpacing: "-0.02em" }}>Hitta berättelser från andra som varit där</h3>
-                <p style={{ margin: "0", maxWidth: "40ch", color: "#6B5446" }}>Under fliken För dig visar Mjuk filmer, poddar och tips från människor i samma situation, utifrån det du själv har berättat. Innehållet kommer både från människor med egen erfarenhet och från myndigheter, ideella organisationer och andra aktörer i civilsamhället. Du kan också fråga efter tips direkt i chatten.</p>
+                <p style={{ margin: "0", maxWidth: "40ch", color: "#6B5446" }}>Under fliken För dig visar Mjuk filmer, poddar och tips från människor i samma situation, utifrån det du själv har berättat. Innehållet kommer både från människor med egen erfarenhet och från myndigheter, ideella organisationer och andra aktörer i civilsamhället. Där står också nästa träff hos organisationen. Öppnar du en berättelse får du hela texten i kapitel, med källan angiven, och kan markera ”Det här hjälpte mig”.</p>
               </div>
               <div style={{ flex: "1.35 1 480px", minWidth: "0", background: "#F7C9A3", borderRadius: "36px", padding: "clamp(18px, 3vw, 40px)" }}>
                 <div ref={v.setStories} style={{ background: "#FFF8F0", borderRadius: "26px", padding: "clamp(18px, 2.4vw, 28px) clamp(20px, 2.6vw, 32px)", boxShadow: "0 24px 50px -36px rgba(122,59,28,0.6)" }}>
@@ -673,54 +554,61 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
       </section>
       <section id="sok" aria-labelledby="sok-rubrik" style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px clamp(96px, 11vw, 152px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "clamp(40px, 6vw, 104px)" }}>
         <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
-          <h2 id="sok-rubrik" className="soft" style={{ margin: "0", maxWidth: "12ch", fontWeight: "650", fontSize: "clamp(42px, 5.6vw, 84px)", lineHeight: "0.98", letterSpacing: "-0.025em" }}>Sök bland berättelser och tips.</h2>
-          <p style={{ margin: "0", maxWidth: "42ch", color: "#6B5446" }}>Skriv ett ord, eller fråga Mjuk i chatten. Mjuk letar bland filmer, poddar, tips och texter från andra i samma situation.</p>
+          <h2 id="sok-rubrik" className="soft" style={{ margin: "0", maxWidth: "12ch", fontWeight: "650", fontSize: "clamp(42px, 5.6vw, 84px)", lineHeight: "0.98", letterSpacing: "-0.025em" }}>Fråga, så letar Mjuk bland godkända källor.</h2>
+          <p style={{ margin: "0", maxWidth: "42ch", color: "#6B5446" }}>Det finns ingen söksida. Du frågar med egna ord i chatten, och Mjuk letar bara hos organisationer som vårt team har godkänt, till exempel 1177 och UMO. Det som hittas visas som kort med organisationens egna ord och en länk dit. Mjuk skriver inget eget svar och ger inga råd.</p>
           <ul style={{ listStyle: "none", margin: "0", padding: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
-            <li style={{ display: "flex", gap: "14px", alignItems: "baseline" }}><span aria-hidden="true" style={{ flex: "0 0 auto", width: "8px", height: "8px", borderRadius: "50%", background: "#C65A28", position: "relative", top: "-2px" }}></span>Sök på de ord du själv använder.</li>
-            <li style={{ display: "flex", gap: "14px", alignItems: "baseline" }}><span aria-hidden="true" style={{ flex: "0 0 auto", width: "8px", height: "8px", borderRadius: "50%", background: "#C65A28", position: "relative", top: "-2px" }}></span>Filtrera på film, podd, tips eller text.</li>
-            <li style={{ display: "flex", gap: "14px", alignItems: "baseline" }}><span aria-hidden="true" style={{ flex: "0 0 auto", width: "8px", height: "8px", borderRadius: "50%", background: "#C65A28", position: "relative", top: "-2px" }}></span>Vet du inte vad du letar efter? Fråga Mjuk i chatten.</li>
+            <li style={{ display: "flex", gap: "14px", alignItems: "baseline" }}><span aria-hidden="true" style={{ flex: "0 0 auto", width: "8px", height: "8px", borderRadius: "50%", background: "#C65A28", position: "relative", top: "-2px" }}></span>Börja med ”Hitta information”, så frågar Mjuk vad du vill hitta.</li>
+            <li style={{ display: "flex", gap: "14px", alignItems: "baseline" }}><span aria-hidden="true" style={{ flex: "0 0 auto", width: "8px", height: "8px", borderRadius: "50%", background: "#C65A28", position: "relative", top: "-2px" }}></span>Mitt i ett samtal kan Mjuk erbjuda sig att leta. Inget söks förrän du har sagt ja.</li>
+            <li style={{ display: "flex", gap: "14px", alignItems: "baseline" }}><span aria-hidden="true" style={{ flex: "0 0 auto", width: "8px", height: "8px", borderRadius: "50%", background: "#C65A28", position: "relative", top: "-2px" }}></span>Ett till tre kort från 28 godkända källor, inte andras filmer och poddar.</li>
           </ul>
+          <div aria-label="Exempel på hur Mjuk erbjuder sig att leta" style={{ maxWidth: "440px", background: "#FFF8F0", borderRadius: "26px 26px 26px 8px", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "14px", boxShadow: "0 24px 50px -36px rgba(122,52,40,0.45)" }}>
+            <p style={{ margin: "0", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "#6B5446" }}><span aria-hidden="true" style={{ width: "26px", height: "26px", borderRadius: "50%", overflow: "hidden", background: "#D3BBB4", flex: "0 0 auto" }}>
+  <img src="/mjuk/mjuk-fragar.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", transform: "scale(1.35)", display: "block" }} />
+</span>Mjuk kan också fråga själv, mitt i samtalet</p>
+            <p className="calm" style={{ margin: "0", fontWeight: "500", fontSize: "20px", lineHeight: "1.2", letterSpacing: "-0.015em" }}>Vill du att jag letar upp vad som står om färdtjänst?</p>
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <span style={{ minHeight: "40px", padding: "0 16px", borderRadius: "999px", background: "#2B1E16", color: "#FFF4E8", fontSize: "15px", fontWeight: "600", display: "inline-flex", alignItems: "center" }}>Ja, leta</span>
+              <span style={{ minHeight: "40px", padding: "0 16px", borderRadius: "999px", boxShadow: "inset 0 0 0 1.5px rgba(43,30,22,0.3)", fontSize: "15px", fontWeight: "500", display: "inline-flex", alignItems: "center" }}>Nej tack</span>
+            </div>
+          </div>
         </div>
         <div style={{ flex: "0 0 auto", margin: "0 auto", padding: "10px", borderRadius: "52px", background: "#2B1E16", boxShadow: "0 40px 70px -40px rgba(110,47,23,0.6)" }}>
-          <div ref={v.setSearch} style={{ width: "300px", height: "620px", borderRadius: "42px", overflow: "hidden", background: "#FFF8F0", display: "flex", flexDirection: "column", padding: "26px 16px 18px", boxSizing: "border-box", gap: "14px" }}>
-            <p className="soft" style={{ margin: "0 4px", fontSize: "30px", fontWeight: "650", letterSpacing: "-0.02em" }}>Sök</p>
-            <label htmlFor="sokfalt" style={{ display: "flex", alignItems: "center", gap: "10px", minHeight: "50px", padding: "0 16px", borderRadius: "999px", background: "#FFFFFF", boxShadow: "inset 0 0 0 1.5px rgba(43,30,22,0.16)" }}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5446" strokeWidth="2" strokeLinecap="round">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-4-4"></path>
-              </svg>
-              <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>Sök bland berättelser och tips</span>
-              <input id="sokfalt" type="search" value={v.sq} onChange={v.onSearch} onFocus={v.onSearchFocus} placeholder="Sök, till exempel hiss eller prov" style={{ flex: "1 1 auto", minWidth: "0", border: "0", outline: "none", background: "transparent", font: "inherit", fontSize: "15px", color: "#2B1E16" }} />
-            </label>
-            <div role="group" aria-label="Typ av innehåll" style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-              {v.sChips.map((c, ci) => (
-                <React.Fragment key={ci}>
-                  <button type="button" aria-pressed={c.pressed} onClick={c.pick} style={css(c.style)}>{c.label}</button>
-                </React.Fragment>
-              ))}
+          <div style={{ width: "300px", height: "620px", borderRadius: "42px", overflow: "hidden", background: "#FFF8F0", display: "flex", flexDirection: "column", padding: "24px 16px 18px", boxSizing: "border-box", gap: "12px" }}>
+            <p style={{ margin: "0 2px", display: "flex", alignItems: "center", gap: "10px" }}>
+              <span style={{ width: "34px", height: "34px", borderRadius: "50%", overflow: "hidden", background: "#D3BBB4", display: "block" }}>
+                <img src="/mjuk/mjuk-fragar.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", transform: "scale(1.35)", display: "block" }} />
+              </span>
+              <span style={{ fontSize: "15px", fontWeight: "700" }}>Mjuk</span>
+              <span style={{ fontSize: "12px", padding: "2px 7px", borderRadius: "6px", background: "#F0C4BC", color: "#6A2E28" }}>AI</span>
+              <span style={{ marginLeft: "auto", fontSize: "12px", color: "#6B5446" }}>Bara godkända källor</span>
+            </p>
+            <div aria-hidden="true" style={{ display: "flex", gap: "6px", flexWrap: "wrap", fontSize: "12px" }}>
+              <span style={{ padding: "6px 11px", borderRadius: "999px", background: "#F8DCC4" }}>Det har varit en tung dag</span>
+              <span style={{ padding: "6px 11px", borderRadius: "999px", background: "#2B1E16", color: "#FFF4E8", fontWeight: "600" }}>Hitta information</span>
             </div>
-            <p aria-live="polite" style={{ margin: "2px 4px 0", fontSize: "13px", color: "#6B5446" }}>{v.sLabel}</p>
-            <ul style={{ listStyle: "none", margin: "0", padding: "0", display: "flex", flexDirection: "column", gap: "8px", flex: "1 1 auto", minHeight: "0", overflow: "hidden" }}>
-              {v.sResults.map((r, ri) => (
-                <React.Fragment key={ri}>
-                  <li style={{ display: "flex", gap: "12px", alignItems: "center", padding: "10px", borderRadius: "18px", background: "#FFFFFF" }}>
-                    <span aria-hidden="true" style={css(r.thumb)}></span>
-                    <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontSize: "12px", color: "#6B5446" }}>{r.meta}</span>
-                      <span style={{ fontSize: "14px", fontWeight: "500", lineHeight: "1.3" }}>{r.title}</span>
-                    </span>
-                  </li>
-                </React.Fragment>
-              ))}
-              {v.sEmpty && (
-                <>
-                  <li style={{ padding: "16px", borderRadius: "18px", background: "#F8DCC4", fontSize: "14px", lineHeight: "1.45" }}>Inga träffar. Fråga Mjuk i chatten istället, så letar den åt dig.</li>
-                </>
-              )}
-            </ul>
-            <p style={{ margin: "0", padding: "12px 14px", borderRadius: "16px", background: "#F6E9DA", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px" }}><span aria-hidden="true" style={{ width: "26px", height: "26px", borderRadius: "50%", overflow: "hidden", background: "#D3BBB4", flex: "0 0 auto" }}>
-  <img src="/mjuk/mjuk-fragar.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", transform: "scale(1.35)", display: "block" }} />
-</span>Hittar du inte? Fråga Mjuk i chatten.</p>
+            <p className="calm" style={{ margin: "4px 2px 0", fontWeight: "520", fontSize: "22px", lineHeight: "1.15", letterSpacing: "-0.015em" }}>Vad vill du hitta?</p>
+            <p style={{ margin: "0 0 0 auto", maxWidth: "84%", padding: "10px 14px", borderRadius: "18px 18px 6px 18px", background: "#F8DCC4", fontSize: "14px", lineHeight: "1.4" }}>Hur söker man färdtjänst?</p>
+            <p className="calm" style={{ margin: "0 2px", fontWeight: "480", fontSize: "18px", lineHeight: "1.2", letterSpacing: "-0.01em" }}>Det här hittade jag hos 1177.</p>
+            <div style={{ padding: "14px", borderRadius: "18px", background: "#FFFFFF", boxShadow: "inset 0 0 0 1.5px rgba(43,30,22,0.1)", display: "flex", flexDirection: "column", gap: "6px" }}>
+              <p style={{ margin: "0", fontSize: "12px", fontWeight: "700", letterSpacing: "0.02em", color: "#6E2F17" }}>1177</p>
+              <p style={{ margin: "0", fontSize: "15px", fontWeight: "600", lineHeight: "1.3" }}>Färdtjänst</p>
+              <blockquote cite="https://www.1177.se/sa-fungerar-varden/sjukresor-och-fardtjanst/fardtjanst/" style={{ margin: "0", paddingLeft: "10px", borderLeft: "2px solid #F4D27A", fontSize: "13px", lineHeight: "1.45", color: "#4A3324" }}>Du ansöker om färdtjänst hos kommunen. Oftast finns en färdtjänsthandläggare som kan hjälpa dig med ansökningen.</blockquote>
+              <p style={{ margin: "4px 0 0", display: "flex", justifyContent: "space-between", gap: "8px", fontSize: "13px" }}>
+                <a href="https://www.1177.se/sa-fungerar-varden/sjukresor-och-fardtjanst/fardtjanst/" target="_blank" rel="noopener noreferrer" style={{ fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>Läs hos 1177</a>
+                <span style={{ color: "#6B5446" }}>Hämtad 28 nov 2026</span>
+              </p>
+            </div>
+            <p className="calm" style={{ margin: "0 2px", fontWeight: "480", fontSize: "18px", lineHeight: "1.2", letterSpacing: "-0.01em" }}>Vad tänker du om det?</p>
+            <div aria-hidden="true" style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ flex: "1 1 auto", minHeight: "46px", padding: "0 16px", borderRadius: "999px", background: "#FFFFFF", boxShadow: "inset 0 0 0 1.5px rgba(43,30,22,0.16)", display: "flex", alignItems: "center", fontSize: "14px", color: "#6B5446" }}>Skriv till Mjuk</span>
+              <span style={{ flex: "0 0 auto", width: "46px", height: "46px", borderRadius: "50%", background: "#F2873A", boxShadow: "inset 0 0 0 2px #2B1E16", display: "grid", placeItems: "center" }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1E16" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                  <path d="M5 11a7 7 0 0 0 14 0"></path>
+                  <path d="M12 18v3"></path>
+                </svg>
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -834,7 +722,7 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
             </div>
           </li>
           <li style={{ flex: "0 0 280px", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: "20px" }}>
-            <div role="img" aria-label="För dig-fliken med en film och en podd" style={{ padding: "10px", borderRadius: "52px", background: "#2B1E16", boxShadow: "0 40px 70px -40px rgba(110,47,23,0.6)" }}>
+            <div role="img" aria-label="För dig-fliken med nästa träff, en film och en podd" style={{ padding: "10px", borderRadius: "52px", background: "#2B1E16", boxShadow: "0 40px 70px -40px rgba(110,47,23,0.6)" }}>
               <div style={{ height: "600px", borderRadius: "42px", overflow: "hidden", background: "#FFF8F0", display: "flex", flexDirection: "column" }}>
                 <div style={{ padding: "26px 16px 0", display: "flex", flexDirection: "column", gap: "12px", flex: "1 1 auto", minHeight: "0", overflow: "hidden" }}>
                   <p className="soft" style={{ margin: "0 4px", fontSize: "30px", fontWeight: "650", letterSpacing: "-0.02em" }}>För dig</p>
@@ -844,6 +732,19 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
                     <span style={{ padding: "6px 12px", borderRadius: "999px", background: "#F8DCC4" }}>Film</span>
                     <span style={{ padding: "6px 12px", borderRadius: "999px", background: "#F8DCC4" }}>Podd</span>
                     <span style={{ padding: "6px 12px", borderRadius: "999px", background: "#F8DCC4" }}>Tips</span>
+                  </div>
+                  <p style={{ margin: "2px 4px -6px", fontSize: "12px", fontWeight: "700", letterSpacing: "0.02em", color: "#6E2F17" }}>Nästa träff</p>
+                  <div style={{ display: "flex", gap: "12px", alignItems: "center", padding: "10px 12px", borderRadius: "18px", background: "#F4D27A" }}>
+                    <span aria-hidden="true" style={{ flex: "0 0 auto", width: "40px", height: "40px", borderRadius: "12px", background: "#FFF8F0", display: "grid", placeItems: "center" }}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1E16" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                        <path d="M8 21h8"></path>
+                      </svg>
+                    </span>
+                    <span style={{ display: "flex", flexDirection: "column", minWidth: "0" }}>
+                      <span style={{ fontSize: "14px", fontWeight: "600", lineHeight: "1.3" }}>Digitalt Häng</span>
+                      <span style={{ fontSize: "12px", color: "#5A4210" }}><b>onsdag 19:00</b> · Ingen anmälan · Google Meet</span>
+                    </span>
                   </div>
                   <div style={{ borderRadius: "20px", overflow: "hidden", background: "#FFFFFF" }}>
                     <div aria-hidden="true" style={{ height: "96px", background: "radial-gradient(ellipse at 50% 40%, #DECBC4, #C6ADA5)", display: "grid", placeItems: "center" }}>
@@ -892,7 +793,36 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "0 6px" }}>
               <h3 className="soft" style={{ margin: "0", fontWeight: "620", fontSize: "24px", lineHeight: "1.1", letterSpacing: "-0.02em" }}>För dig</h3>
-              <p style={{ margin: "0", fontSize: "16px", color: "#6B5446" }}>Filmer, poddar och tips utifrån din vecka.</p>
+              <p style={{ margin: "0", fontSize: "16px", color: "#6B5446" }}>Nästa träff, och filmer, poddar och tips utifrån din vecka.</p>
+            </div>
+          </li>
+          <li style={{ flex: "0 0 280px", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: "20px" }}>
+            <div role="img" aria-label="En öppnad berättelse: texten i kapitel, källa och knappen Det här hjälpte mig" style={{ padding: "10px", borderRadius: "52px", background: "#2B1E16", boxShadow: "0 40px 70px -40px rgba(110,47,23,0.6)" }}>
+              <div style={{ height: "600px", borderRadius: "42px", overflow: "hidden", background: "#FFF8F0", display: "flex", flexDirection: "column" }}>
+                <div style={{ padding: "26px 16px 0", display: "flex", flexDirection: "column", gap: "10px", flex: "1 1 auto", minHeight: "0", overflow: "hidden" }}>
+                  <p style={{ margin: "0 4px", fontSize: "13px", color: "#6B5446" }}>‹ Berättelser för dig</p>
+                  <p className="soft" style={{ margin: "0 4px", fontSize: "24px", fontWeight: "650", lineHeight: "1.08", letterSpacing: "-0.02em" }}>De första veckorna i egen lägenhet</p>
+                  <p style={{ margin: "-4px 4px 0", fontSize: "12px", color: "#6B5446" }}>Källa: Exempeltext för prototypen</p>
+                  <div style={{ padding: "14px", borderRadius: "18px", background: "#FFFFFF", display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <p style={{ margin: "0 0 2px", fontSize: "12px", fontWeight: "700", letterSpacing: "0.02em", color: "#6E2F17" }}>Första veckan</p>
+                    <p style={{ margin: "0", display: "flex", gap: "10px", fontSize: "13px", lineHeight: "1.45" }}><span style={{ flex: "0 0 auto", fontVariantNumeric: "tabular-nums", color: "#6B5446" }}>0:00</span><span>Jag hade packat i tre veckor och glömde ändå kuddarna.</span></p>
+                    <p style={{ margin: "0", display: "flex", gap: "10px", fontSize: "13px", lineHeight: "1.45" }}><span style={{ flex: "0 0 auto", fontVariantNumeric: "tabular-nums", color: "#6B5446" }}>0:06</span><span>När de åkte hem blev det så tyst att jag hörde kylskåpet.</span></p>
+                    <p style={{ margin: "0", display: "flex", gap: "10px", fontSize: "13px", lineHeight: "1.45" }}><span style={{ flex: "0 0 auto", fontVariantNumeric: "tabular-nums", color: "#6B5446" }}>0:12</span><span>Första natten låg jag vaken och lyssnade på hissen.</span></p>
+                    <p style={{ margin: "4px 0 2px", fontSize: "12px", fontWeight: "700", letterSpacing: "0.02em", color: "#6E2F17" }}>Andra veckan</p>
+                    <p style={{ margin: "0", display: "flex", gap: "10px", fontSize: "13px", lineHeight: "1.45" }}><span style={{ flex: "0 0 auto", fontVariantNumeric: "tabular-nums", color: "#6B5446" }}>0:21</span><span>Andra veckan lagade jag mat själv.</span></p>
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "0 4px" }}>
+                    <span style={{ alignSelf: "flex-start", minHeight: "40px", padding: "0 16px", borderRadius: "999px", boxShadow: "inset 0 0 0 1.5px rgba(43,30,22,0.3)", fontSize: "14px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2B1E16" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Det här hjälpte mig
+                    </span>
+                    <span style={{ fontSize: "12px", color: "#6B5446", lineHeight: "1.4" }}>Ditt svar stannar på den här telefonen och skickas ingenstans.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "0 6px" }}>
+              <h3 className="soft" style={{ margin: "0", fontWeight: "620", fontSize: "24px", lineHeight: "1.1", letterSpacing: "-0.02em" }}>Berättelse</h3>
+              <p style={{ margin: "0", fontSize: "16px", color: "#6B5446" }}>Hela texten i kapitel, med källa. Spelaren med ljud kommer senare.</p>
             </div>
           </li>
           <li style={{ flex: "0 0 280px", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -1020,7 +950,28 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
               <strong className="soft" style={{ fontWeight: "620", fontSize: "25px", lineHeight: "1.12", letterSpacing: "-0.02em", color: "#F4D27A" }}>Loggar bara fel</strong>
               <span style={{ color: "#F6D6C0", fontSize: "17px" }}>Servern loggar bara tekniska fel, inte samtalen.</span>
             </li>
+            <li style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+              <span aria-hidden="true" className="stitch-x" style={{ height: "2px", width: "100%" }}></span>
+              <strong className="soft" style={{ fontWeight: "620", fontSize: "25px", lineHeight: "1.12", letterSpacing: "-0.02em", color: "#F4D27A" }}>Dagboken stannar i webbläsaren</strong>
+              <span style={{ color: "#F6D6C0", fontSize: "17px" }}>Det du sparar finns bara i din egen webbläsare. Vi kan inte se det. Rensar du webbläsaren försvinner det.</span>
+            </li>
           </ul>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "32px clamp(40px, 6vw, 96px)", alignItems: "center" }}>
+            <div style={{ flex: "1 1 320px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
+              <h3 className="soft" style={{ margin: "0", fontWeight: "620", fontSize: "clamp(28px, 3vw, 40px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#F4D27A" }}>Så ser kriskortet ut</h3>
+              <p style={{ margin: "0", maxWidth: "40ch", color: "#F6D6C0", fontSize: "17px" }}>Krisreglerna körs på allt som sägs eller skrivs, innan någon AI ser det. Vid träff slutar Mjuk fråga och visar det här kortet. Berättelserna finns kvar nedanför.</p>
+            </div>
+            <div aria-label="Kriskortet i Mjuk" style={{ flex: "1 1 360px", maxWidth: "520px", minWidth: "0", background: "#FFF8F0", color: "#2B1E16", borderRadius: "28px", padding: "clamp(22px, 3vw, 32px)", display: "flex", flexDirection: "column", gap: "14px", boxShadow: "0 30px 60px -40px rgba(0,0,0,0.5)" }}>
+              <p className="calm" style={{ margin: "0", fontWeight: "520", fontSize: "clamp(20px, 2vw, 24px)", lineHeight: "1.2", letterSpacing: "-0.015em" }}>Det låter tungt just nu. Det finns människor som kan prata med dig i kväll.</p>
+              <p style={{ margin: "0", fontSize: "15px", color: "#6B5446" }}>Berättelserna finns kvar nedanför. Du väljer själv vad du vill göra först.</p>
+              <ul style={{ listStyle: "none", margin: "0", padding: "0", display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
+                <li style={{ display: "flex", flexDirection: "column", padding: "10px 14px", borderRadius: "14px", background: "#FFFFFF" }}><b>Mind Självmordslinjen</b><span style={{ color: "#4A3324" }}>Ring 90101, chatt på mind.se, dygnet runt</span></li>
+                <li style={{ display: "flex", flexDirection: "column", padding: "10px 14px", borderRadius: "14px", background: "#FFFFFF" }}><b>1177</b><span style={{ color: "#4A3324" }}>Ring 1177 för råd om vård, dygnet runt</span></li>
+                <li style={{ display: "flex", flexDirection: "column", padding: "10px 14px", borderRadius: "14px", background: "#FFFFFF" }}><b>BRIS</b><span style={{ color: "#4A3324" }}>Ring 116 111 om du är under 18</span></li>
+                <li style={{ display: "flex", flexDirection: "column", padding: "10px 14px", borderRadius: "14px", background: "#FFFFFF" }}><b>112</b><span style={{ color: "#4A3324" }}>Om det är fara för liv just nu</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
         <svg aria-hidden="true" viewBox="0 0 1440 48" preserveAspectRatio="none" shapeRendering="geometricPrecision" style={{ display: "block", position: "relative", width: "100%", height: "clamp(24px, 3vw, 48px)", margin: "-1px 0 -1px", background: "#6E2F17" }}>
           <path d="M0 50V22C120 2 240 2 360 22s240 20 360 0 240-20 360 0 240 20 360 0v28z" fill="#F6E9DA"></path>
@@ -1031,6 +982,7 @@ export default class MjukPage extends React.Component<Record<string, never>, Sta
           <h2 className="soft" style={{ margin: "0", maxWidth: "16ch", fontWeight: "650", fontSize: "clamp(42px, 5.6vw, 84px)", lineHeight: "0.98", letterSpacing: "-0.025em" }}>Ni samlar redan erfarenheter. Mjuk är vägen in till dem.</h2>
           <p style={{ margin: "0", maxWidth: "44ch", color: "#6B5446" }}>Många projekt filmar, poddar och skriver ner hur det är att leva med något. Svårare är att få rätt berättelse till rätt person. Mjuk kopplas till ert eget innehåll och föreslår det när någon berättar om något liknande.</p>
           <p style={{ margin: "0", maxWidth: "44ch", color: "#6B5446" }}>Mjuk anpassas efter er. Frågorna, tonen, språket och utseendet formas efter era behov och de personer ni finns till för, så att det känns som ert eget verktyg.</p>
+          <p style={{ margin: "0", maxWidth: "44ch", color: "#6B5446" }}>När någon vill hitta information letar Mjuk bara i källor som vårt team har godkänt, i dag 28 organisationer som 1177, UMO och Försäkringskassan. AI:n skriver aldrig en berättelse eller ett svar, och skriver aldrig om något. Det som visas är alltid berättarens eller organisationens egna ord.</p>
         </div>
         <dl style={{ flex: "1 1 400px", minWidth: "0", margin: "0", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
           <div style={{ background: "#F8DCC4", borderRadius: "28px 28px 28px 8px", padding: "26px", display: "flex", flexDirection: "column", gap: "6px" }}>
